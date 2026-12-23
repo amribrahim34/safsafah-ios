@@ -114,3 +114,12 @@ public struct AuthUser: Codable, Equatable, Identifiable, Sendable {
         self.points = points
     }
 }
+
+public extension CartItem {
+    /// One unit of a product.
+    init(_ product: Product) {
+        self.init(productId: product.id, productNameAr: product.nameAr, productNameEn: product.nameEn,
+                  price: product.price, qty: 1, imageUrl: product.imageUrl,
+                  brandAr: product.brandAr, brandEn: product.brandEn)
+    }
+}

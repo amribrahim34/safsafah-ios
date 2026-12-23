@@ -1,7 +1,9 @@
 import SwiftUI
 
-// Generated from the Android Color.kt.
+// Every color in the app is declared here; screens never build their own.
 extension Color {
+    init(hex: UInt32) { self.init(argb: 0xFF00_0000 | hex) }
+
     private init(argb: UInt32) {
         self.init(.sRGB, red: Double((argb >> 16) & 0xFF) / 255, green: Double((argb >> 8) & 0xFF) / 255,
                   blue: Double(argb & 0xFF) / 255, opacity: Double(argb >> 24) / 255)
@@ -23,4 +25,23 @@ extension Color {
     static let errorRed = Color(argb: 0xFFD32F2F)
     static let heartColor = Color(argb: 0xFFEF4444)
     static let starColor = Color(argb: 0xFFF59E0B)
+
+    // Messages and highlights.
+    static let successText = Color(hex: 0x1B6B47)
+    static let successFill = Color(hex: 0xE7F6EE)
+    static let warningText = Color(hex: 0x7A5200)
+    static let warningFill = Color(hex: 0xFFF4DE)
+    static let failureText = Color(hex: 0xB3261E)
+    static let failureFill = Color(hex: 0xFDECEA)
+    static let toastSuccess = Color(hex: 0x2E9E6A)
+    static let toastError = Color(hex: 0xD35E4E)
+    static let sand = Color(hex: 0xFAF7F2)
+    static let sage = Color(hex: 0x8DA78A)
+    static let mutedGray = Color(hex: 0x6B6B6B)
+
+    // Brands of other services.
+    static let whatsAppGreen = Color(hex: 0x25D366)
+    static let messengerBlue = Color(hex: 0x0084FF)
+    static let facebookBlue = Color(hex: 0x1877F2)
+    static let telegramBlue = Color(hex: 0x27A7E7)
 }
