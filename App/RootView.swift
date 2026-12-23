@@ -1,44 +1,43 @@
 import SafsafahCore
 import SwiftUI
 
-enum AppTab: String, CaseIterable {
-    case home, products, cart, account
-
-    var title: String {
-        switch self {
-        case .home: return L("الرئيسية", "Home")
-        case .products: return L("المنتجات", "Products")
-        case .cart: return L("السلة", "Cart")
-        case .account: return L("حسابي", "Account")
-        }
-    }
-
-    var icon: String {
-        switch self {
-        case .home: return "house"
-        case .products: return "square.grid.2x2"
-        case .cart: return "cart"
-        case .account: return "person"
-        }
-    }
-}
-
 struct RootView: View {
-    /// `-screen <name>` picks the first tab (used by CI screenshots).
-    @State private var tab = UserDefaults.standard.string(forKey: "screen").flatMap(AppTab.init) ?? .home
+    @Environment(AppModel.self) private var app
 
     var body: some View {
-        TabView(selection: $tab) {
-            ForEach(AppTab.allCases, id: \.self) { item in
-                Text(item.title)
-                    .font(.cairo(22, .bold))
-                    .foregroundStyle(Color.ink)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .background(Color.screenBackground)
-                    .tabItem { Label(item.title, systemImage: item.icon) }
-                    .tag(item)
+        // Checkout has its own back row and no bars.
+        let showChrome = app.screen != .checkout
+        VStack(spacing: 0) {
+            if showChrome {
+                TopBar(app: app)
+                    .padding(.top, app.headerOffset)
+                    .clipped()
             }
+            content.frame(maxWidth: .infinity, maxHeight: .infinity)
+            if showChrome { BottomBar(app: app) }
         }
-        .tint(.brandPrimary)
+        .background(Color.screenBackground)
+        .overlay(alignment: .top) { TopToastHost(state: app.toast) }
+    }
+
+    @ViewBuilder private var content: some View {
+        switch app.screen {
+        case .cards: CardGallery()
+        case .account:
+            VStack(spacing: 16) {
+                title(L("حسابي", "Account"))
+                LanguageSwitch().padding(.horizontal, 16)
+            }
+        case .home: title(L("الرئيسية", "Home"))
+        case .products: title(L("المنتجات", "Catalog"))
+        case .cart: title(L("السلة", "Cart"))
+        // Filled in by their own phases.
+        case .favorites: title(L("المفضلة", "Favorites"))
+        case .quiz, .collaborate, .routines, .checkout: EmptyView()
+        }
+    }
+
+    private func title(_ text: String) -> some View {
+        Text(text).font(.cairo(22, .bold)).foregroundStyle(Color.ink)
     }
 }

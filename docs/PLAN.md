@@ -19,7 +19,7 @@ Left out of v1: Google sign-in and gift wheel.
   - feature/cart/domain/usecase/{CartUseCases,OrderUseCases}.kt
   - feature/product/data/local/{FavoriteDao,FavoriteEntity}.kt
   - test/{RoutineTest,OrderRepositoryTest,QuizDraftTest,ChatAndShareLinksTest,ApiContractTest,CollaboratorFormTest,PointsInfoTest}.kt (and the code they test)
-- [ ] 3. Tabs, header, toast, product card
+- [x] 3. Tabs, header, toast, product card
   - MainActivity.kt
   - ui/{MainScreen,AppChrome,Localized}.kt, ui/theme/{Theme,Type}.kt
   - ui/components/{ProductCard,CartControls,TopToast,LanguageSwitch}.kt

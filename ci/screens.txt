@@ -3,3 +3,5 @@ products ar
 cart ar
 account ar
 home en
+cards ar
+cards en
