@@ -9,15 +9,20 @@ final class Stub: URLProtocol {
     static var status = 200
     static var body = ""
     static var last: URLRequest?
+    /// "METHOD path" of every request, and answers that override `body`.
+    static var log: [String] = []
+    static var routes: [String: String] = [:]
 
     override class func canInit(with request: URLRequest) -> Bool { true }
     override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
     override func stopLoading() {}
     override func startLoading() {
         Self.last = request
+        let line = "\(request.httpMethod ?? "") \(request.url!.path.replacingOccurrences(of: "/api/app/", with: ""))"
+        Self.log.append(line)
         let response = HTTPURLResponse(url: request.url!, statusCode: Self.status, httpVersion: nil, headerFields: nil)!
         client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
-        client?.urlProtocol(self, didLoad: Data(Self.body.utf8))
+        client?.urlProtocol(self, didLoad: Data((Self.routes[line] ?? Self.body).utf8))
         client?.urlProtocolDidFinishLoading(self)
     }
 

@@ -11,7 +11,7 @@ Left out of v1: Google sign-in and gift wheel.
   - feature/auth/data/remote/{AuthApi,AuthDto}.kt
   - feature/beautyprofile/data/remote/{BeautyProfileApi,BeautyProfileDto}.kt
   - feature/routine/data/{RoutineApi,RoutineDto}.kt, feature/routine/domain/Routine.kt
-- [ ] 2. Cart, session, favorites, prices, links logic + port the Android unit tests
+- [x] 2. Cart, session, favorites, prices, links logic + port the Android unit tests
   - core/{Money,ShareLinks,ChatLinks,Site}.kt, core/session/SessionManager.kt
   - feature/cart/data/local/{CartDao,CartItemEntity}.kt
   - feature/cart/data/repository/{CartRepositoryImpl,OrderRepositoryImpl}.kt
