@@ -25,14 +25,15 @@ struct PrimaryButton: View {
                     Text(title).font(.cairo(fontSize, .bold)).lineLimit(1)
                 }
             }
-            .foregroundStyle(textColor)
+            // Disabled is grey, as on Android: fading the colored button made its text unreadable.
+            .foregroundStyle(isEnabled ? textColor : Color.textPrimary.opacity(0.38))
             .frame(maxWidth: .infinity)
             .frame(height: height)
-            .background(color, in: RoundedRectangle(cornerRadius: cornerRadius))
+            .background(isEnabled ? color : Color.textPrimary.opacity(0.12),
+                        in: RoundedRectangle(cornerRadius: cornerRadius))
         }
         .buttonStyle(.plain)
         .disabled(!isEnabled || isLoading)
-        .opacity(isEnabled ? 1 : 0.4)
     }
 }
 
