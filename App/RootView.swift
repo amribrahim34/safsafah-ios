@@ -38,7 +38,8 @@ struct RootView: View {
         case .cart: CartScreen(onClose: { app.navigate(.products) }, onCheckout: { app.navigate(.checkout) })
         case .checkout: CheckoutScreen()
         case .favorites: FavoritesScreen()
-        case .quiz, .collaborate, .routines: EmptyView()
+        case .quiz: QuizScreen()
+        case .collaborate, .routines: EmptyView()
         }
     }
 

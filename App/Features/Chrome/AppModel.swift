@@ -27,6 +27,8 @@ final class AppModel {
     var authReason: AuthReason?
     let checkout: CheckoutModel
     let auth: AuthRepository
+    let routines: RoutineRepository
+    let quiz: QuizStore
     /// The signed-in shopper, mirrored from the session so views redraw.
     private(set) var user: AuthUser?
     private(set) var cartItems: [CartItem]
@@ -36,6 +38,7 @@ final class AppModel {
     /// How far the header has slid up, from 0 down to minus its height.
     var headerOffset: CGFloat = 0
 
+    @MainActor
     init() {
         let session = SessionManager()
         let cart = CartStore()
@@ -52,6 +55,13 @@ final class AppModel {
         self.checkout = checkout
         auth = AuthRepository(api: api, session: session)
         user = session.state.user
+        let routines = RoutineRepository(api: api)
+        self.routines = routines
+        quiz = QuizStore(model: QuizModel(
+            api: api, routines: routines, drafts: QuizDraftStore(), session: session,
+            filterOptions: { try await products.filterOptions() },
+            matchProducts: { try await products.products($0) }
+        ))
         self.cart = cart
         self.favorites = favorites
         // `-screen <name>` picks the first screen (used by CI screenshots).
@@ -120,8 +130,10 @@ final class AppModel {
         Task { @MainActor in await products.toggleFavorite(product) }
     }
 
+    @MainActor
     func signOut() {
         auth.logout()
+        quiz.model.retake()
         navigate(.home)
     }
 

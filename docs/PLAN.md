@@ -40,7 +40,7 @@ Left out of v1: Google sign-in and gift wheel.
   - feature/auth/presentation/{AuthSheet,AuthViewModel}.kt
   - feature/auth/data/repository/AuthRepositoryImpl.kt
   - feature/auth/domain/repository/AuthRepository.kt, feature/auth/domain/usecase/AuthUseCases.kt
-- [ ] 9. Skin quiz
+- [x] 9. Skin quiz
   - feature/quiz/{QuizScreen,QuizViewModel,QuizDraftStore}.kt
   - feature/beautyprofile/data/local/{BeautyProfileDao,BeautyProfileEntity}.kt
 - [ ] 10. Routines
