@@ -26,6 +26,11 @@ final class AppModel {
     /// The open routine page; a product page covers it, and back returns here.
     var routineSlug: String?
     let routineModel: RoutineModel
+    let collaborator: CollaboratorModel
+    var shareTarget: ShareTarget?
+    var chatOpen = false
+    /// The store's contact links.
+    private(set) var settings: AppSettings?
     /// Set to open the sign-in sheet.
     var authReason: AuthReason?
     let checkout: CheckoutModel
@@ -61,6 +66,7 @@ final class AppModel {
         let routines = RoutineRepository(api: api)
         self.routines = routines
         routineModel = RoutineModel(repository: routines)
+        collaborator = CollaboratorModel(repository: CollaboratorRepository(api: api))
         quiz = QuizStore(model: QuizModel(
             api: api, routines: routines, drafts: QuizDraftStore(), session: session,
             filterOptions: { try await products.filterOptions() },
@@ -95,6 +101,25 @@ final class AppModel {
             }
         }
         Task { @MainActor in await products.syncWishlist() }
+        Task { @MainActor [weak self] in
+            let settings = try? await products.settings()
+            self?.settings = settings
+        }
+    }
+
+    /// The page that goes with a chat message: what is open, or the tab's page on the website.
+    var chatPageURL: String {
+        let isArabic = AppLanguage.current() == .ar
+        if let productId {
+            return listed(productId).map { Site.productURL($0.slug(isArabic)) } ?? Site.url("")
+        }
+        if let routineSlug { return Site.routineURL(routineSlug) }
+        switch screen {
+        case .products: return Site.url("catalog")
+        case .routines: return Site.url("routines")
+        case .cart: return Site.url("cart")
+        default: return Site.url("")
+        }
     }
 
     var cartCount: Int { cartItems.reduce(0) { $0 + $1.qty } }

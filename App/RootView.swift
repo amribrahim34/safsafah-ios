@@ -24,11 +24,16 @@ struct RootView: View {
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .overlay(alignment: .bottomTrailing) { chatButton }
             if showChrome { BottomBar(app: app) }
         }
         .background(Color.screenBackground)
         .overlay { CartDrawer() }
         .sheet(item: Binding(get: { app.authReason }, set: { app.authReason = $0 })) { AuthSheet(reason: $0) }
+        .sheet(item: Binding(get: { app.shareTarget }, set: { app.shareTarget = $0 })) { ShareSheet(target: $0) }
+        .sheet(isPresented: Binding(get: { app.chatOpen }, set: { app.chatOpen = $0 })) {
+            ChatSheet(pageURL: app.chatPageURL)
+        }
         .overlay(alignment: .top) { TopToastHost(state: app.toast) }
     }
 
@@ -43,11 +48,18 @@ struct RootView: View {
         case .favorites: FavoritesScreen()
         case .quiz: QuizScreen()
         case .routines: RoutinesScreen()
-        case .collaborate: EmptyView()
+        case .collaborate: CollaboratorScreen()
         }
     }
 
-    private func title(_ text: String) -> some View {
-        Text(text).font(.cairo(22, .bold)).foregroundStyle(Color.ink)
+    /// Not while ordering or taking the quiz, like the website. Pages with their own bar along
+    /// the bottom lift the button clear of it.
+    @ViewBuilder private var chatButton: some View {
+        if app.screen != .checkout && app.screen != .quiz && chatAvailable(app.settings) {
+            let ownBar = app.productId != nil || app.routineSlug != nil || app.screen == .cart
+            ChatLauncher { app.chatOpen = true }
+                .padding(.trailing, 16)
+                .padding(.bottom, ownBar ? 96 : 16)
+        }
     }
 }

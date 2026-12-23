@@ -67,8 +67,10 @@ struct RoutineDetailScreen: View {
             }
             .accessibilityLabel(L("رجوع", "Back"))
             Text(L("الروتينات", "Routines")).font(.cairo(14, .bold)).frame(maxWidth: .infinity, alignment: .leading)
-            if case .ready(let routine) = model.detail, let url = URL(string: Site.routineURL(slug)) {
-                ShareLink(item: url, subject: Text(routine.summary.name(isArabic))) {
+            if case .ready(let routine) = model.detail {
+                Button {
+                    app.shareTarget = ShareTarget(title: routine.summary.name(isArabic), url: Site.routineURL(slug))
+                } label: {
                     Image(systemName: "square.and.arrow.up").font(.system(size: 20)).frame(width: 48, height: 48)
                 }
                 .accessibilityLabel(L("مشاركة", "Share"))

@@ -60,10 +60,13 @@ struct ProductScreen: View {
                 Text(product.brand(isArabic)).font(.cairo(20, .bold)).foregroundStyle(Color.textPrimary).lineLimit(1)
                     .padding(.horizontal, 8)
                 Spacer(minLength: 0)
-                if let url = URL(string: Site.productURL(product.slug(isArabic))) {
-                    ShareLink(item: url, message: Text(product.name(isArabic))) { barIcon("square.and.arrow.up") }
-                        .accessibilityLabel(L("مشاركة", "Share"))
+                Button {
+                    app.shareTarget = ShareTarget(title: product.name(isArabic),
+                                                  url: Site.productURL(product.slug(isArabic)))
+                } label: {
+                    barIcon("square.and.arrow.up")
                 }
+                .accessibilityLabel(L("مشاركة", "Share"))
                 Button { app.toggleFavorite(product) } label: {
                     barIcon(favorite ? "heart.fill" : "heart", favorite ? .heartColor : .textPrimary)
                 }

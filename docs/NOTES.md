@@ -10,3 +10,4 @@
 - Phase 8: sign-in and account done; delete account NOT done (needs a Laravel endpoint), so the phase stays unticked.
 - Phase 9: `app.quiz` wraps Core `QuizModel`. Routine matches under quiz results are added in phase 10.
 - Phase 10: `app.routineSlug` shows a routine page (like productId); `Pill`, `MessageWithAction` are reusable; ShareLink there is temporary until phase 11.
+- Phase 11: `app.shareTarget` / `app.chatOpen` open the sheets; `app.settings` has the contact links. Gift wheel is not ported.

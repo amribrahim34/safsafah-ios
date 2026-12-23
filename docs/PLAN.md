@@ -46,7 +46,7 @@ Left out of v1: Google sign-in and gift wheel.
 - [x] 10. Routines
   - feature/routine/presentation/{RoutineScreens,RoutineViewModel}.kt
   - feature/routine/data/RoutineRepository.kt
-- [ ] 11. Chat, share, collaborator
+- [x] 11. Chat, share, collaborator
   - ui/components/{ChatWidget,ShareSheet}.kt
   - feature/collaborator/{CollaboratorApi,CollaboratorScreen,CollaboratorViewModel}.kt
 - [ ] 12. Release: Firebase, privacy manifest, TestFlight (needs a paid Apple account)

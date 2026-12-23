@@ -69,7 +69,10 @@ public final class APIClient {
         return request
     }
 
-    public func send<T: Decodable>(_ request: URLRequest, as type: T.Type = T.self) async throws -> T {
+    /// `onFailure` sees the status and body of a rejected request.
+    public func send<T: Decodable>(
+        _ request: URLRequest, as type: T.Type = T.self, onFailure: ((Int, Data) -> Void)? = nil
+    ) async throws -> T {
         let data: Data
         let response: URLResponse
         do {
@@ -81,6 +84,7 @@ public final class APIClient {
         }
         guard let http = response as? HTTPURLResponse else { throw APIError.invalidResponse }
         guard (200..<300).contains(http.statusCode) else {
+            onFailure?(http.statusCode, data)
             // Only a rejected *current* token ends the session.
             if http.statusCode == 401, let current = token(),
                request.value(forHTTPHeaderField: "Authorization") == "Bearer \(current)" {
@@ -98,7 +102,9 @@ public final class APIClient {
         }
     }
 
-    public func get<T: Decodable>(_ path: String, query: [URLQueryItem] = []) async throws -> T {
+    public func get<T: Decodable>(
+        _ path: String, query: [URLQueryItem] = [], as type: T.Type = T.self
+    ) async throws -> T {
         try await send(request(path, query: query))
     }
 
