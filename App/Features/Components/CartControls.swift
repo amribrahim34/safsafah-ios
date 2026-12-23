@@ -6,7 +6,7 @@ struct CartStepperControl<AddContent: View>: View {
     let qty: Int
     var isAdding = false
     let onChangeQty: (Int) -> Void
-    var color = Color(red: 0x1A / 255, green: 0x80 / 255, blue: 0x77 / 255)
+    var color = Color.cartTeal
     var height: CGFloat = 32
     @ViewBuilder let addContent: AddContent
 

@@ -63,11 +63,7 @@ struct ProductCard: View {
         Color.white
             .aspectRatio(1, contentMode: .fit)
             .overlay {
-                AsyncImage(url: URL(string: product.imageUrl)) { image in
-                    image.resizable().scaledToFit()
-                } placeholder: {
-                    Color.clear
-                }
+                RemoteImage(url: product.imageUrl)
                 .padding(2)
                 .accessibilityLabel(product.name(isArabic))
             }

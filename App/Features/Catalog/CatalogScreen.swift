@@ -14,7 +14,8 @@ struct CatalogScreen: View {
         ScrollViewReader { proxy in
             ChromeScrollView {
                 VStack(spacing: 12) {
-                    header.id("top")
+                    CatalogHeader(searching: $searching) { showFilters = true }
+                        .id("top")
                     results
                 }
                 // Room so the chat button never covers the last cards' buttons.
@@ -33,94 +34,10 @@ struct CatalogScreen: View {
         }
         .task { await model.appear() }
         .sheet(isPresented: $showFilters) {
-            FilterSheet(options: model.options, applied: model.filters, isLoggedIn: app.session.isLoggedIn) {
+            FilterSheet(options: model.options, applied: model.filters, isLoggedIn: app.user != nil) {
                 model.apply($0)
             }
             .presentationDetents([.fraction(0.92)])
-        }
-    }
-
-    private var header: some View {
-        VStack(spacing: 0) {
-            HStack(spacing: 10) {
-                Image(systemName: "magnifyingglass").foregroundStyle(Color.brandPrimary)
-                TextField(L("ابحث عن منتج أو ماركة", "Search products or brands"),
-                          text: Binding(get: { model.search }, set: { model.setSearch($0) }))
-                    .font(.cairo(14))
-                    .focused($searching)
-                    .submitLabel(.search)
-                if !model.search.isEmpty {
-                    Button {
-                        model.setSearch("")
-                        searching = false
-                    } label: {
-                        Image(systemName: "xmark").foregroundStyle(Color.textSecondary)
-                    }
-                    .accessibilityLabel(L("مسح البحث", "Clear search"))
-                }
-            }
-            .padding(.horizontal, 16)
-            .frame(height: 52)
-            .overlay(Capsule().stroke(searching ? Color.brandPrimary : Color.dividerLine, lineWidth: searching ? 2 : 1))
-            .padding(.horizontal, 16)
-
-            HStack(spacing: 8) {
-                Button {
-                    searching = false
-                    showFilters = true
-                } label: {
-                    Text(L("تصفية", "Filters") + (model.filters.count > 0 ? " (\(model.filters.count))" : ""))
-                        .font(.cairo(14, .bold)).foregroundStyle(.white)
-                        .padding(.horizontal, 24).frame(height: 44)
-                        .background(Color.brandPrimary, in: RoundedRectangle(cornerRadius: 12))
-                }
-                Button { router.navigate(.quiz) } label: {
-                    Text(L("اختبار البشرة", "Skin quiz"))
-                        .font(.cairo(14, .medium)).foregroundStyle(Color.brandPrimary)
-                        .padding(.horizontal, 24).frame(height: 44)
-                        .overlay(RoundedRectangle(cornerRadius: 12).stroke(Color.dividerLine, lineWidth: 1))
-                }
-                Spacer(minLength: 0)
-                if !model.isLoading && model.error == nil {
-                    Text(L("\(model.total) منتج", "\(model.total) products"))
-                        .font(.cairo(12, .medium)).foregroundStyle(Color.textSecondary)
-                }
-            }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 4)
-
-            pills
-        }
-        .padding(.vertical, 8)
-        .background(Color.surfaceFill)
-        .shadow(color: .black.opacity(0.06), radius: 1, y: 1)
-    }
-
-    @ViewBuilder private var pills: some View {
-        let applied = filterPills(model.filters, model.options)
-        if !applied.isEmpty {
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 8) {
-                    ForEach(applied) { pill in
-                        Button { model.apply(pill.without) } label: {
-                            HStack(spacing: 6) {
-                                Text(pill.label).font(.cairo(14, .medium))
-                                Image(systemName: "xmark").font(.system(size: 10, weight: .bold))
-                                    .accessibilityLabel(L("إزالة", "Remove"))
-                            }
-                            .foregroundStyle(Color.ink)
-                            .padding(.horizontal, 12).frame(height: 32)
-                            .background(Color.primaryLight, in: RoundedRectangle(cornerRadius: 8))
-                        }
-                    }
-                    Button { model.apply(CatalogFilters()) } label: {
-                        Text(L("مسح الكل", "Clear all")).font(.cairo(14, .bold))
-                            .foregroundStyle(Color.brandPrimary).padding(.horizontal, 8)
-                    }
-                }
-                .padding(.horizontal, 16)
-                .padding(.vertical, 4)
-            }
         }
     }
 

@@ -6,8 +6,8 @@ enum ToastType {
 
     var color: Color {
         switch self {
-        case .success: return Color(red: 0x2E / 255, green: 0x9E / 255, blue: 0x6A / 255)
-        case .error: return Color(red: 0xD3 / 255, green: 0x5E / 255, blue: 0x4E / 255)
+        case .success: return .toastSuccess
+        case .error: return .toastError
         case .info: return .brandPrimary
         }
     }

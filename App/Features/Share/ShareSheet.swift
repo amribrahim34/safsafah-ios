@@ -24,23 +24,23 @@ struct ShareSheet: View {
                 Text(target.title).font(.cairo(12)).foregroundStyle(Color.textSecondary).lineLimit(2).padding(.top, 2)
             }
             LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 4), spacing: 16) {
-                option(L("واتساب", "WhatsApp"), 0x25D366, Image("ic_brand_whatsapp")) { open(.whatsapp) }
-                option(L("ماسنجر", "Messenger"), 0x0084FF, Image("ic_brand_messenger")) {
+                option(L("واتساب", "WhatsApp"), .whatsAppGreen, Image("ic_brand_whatsapp")) { open(.whatsapp) }
+                option(L("ماسنجر", "Messenger"), .messengerBlue, Image("ic_brand_messenger")) {
                     // The system sheet stands in when Messenger is not installed.
                     guard let url = URL(string: "fb-messenger://share?link=\(ChatLinks.encode(target.url))") else { return }
                     openURL(url) { accepted in
                         if accepted { dismiss() } else { showSystemShare = true }
                     }
                 }
-                option(L("فيسبوك", "Facebook"), 0x1877F2, Image("ic_brand_facebook")) { open(.facebook) }
-                option(L("تيليجرام", "Telegram"), 0x27A7E7, Image("ic_brand_telegram")) { open(.telegram) }
-                option(L("إكس", "X"), 0x000000, Image("ic_brand_x")) { open(.x) }
-                option(L("نسخ الرابط", "Copy link"), nil, Image(systemName: "link")) {
+                option(L("فيسبوك", "Facebook"), .facebookBlue, Image("ic_brand_facebook")) { open(.facebook) }
+                option(L("تيليجرام", "Telegram"), .telegramBlue, Image("ic_brand_telegram")) { open(.telegram) }
+                option(L("إكس", "X"), .black, Image("ic_brand_x")) { open(.x) }
+                option(L("نسخ الرابط", "Copy link"), .brandPrimary, Image(systemName: "link")) {
                     UIPasteboard.general.string = target.url
                     toast.show(L("تم نسخ الرابط", "Link copied"))
                     dismiss()
                 }
-                option(L("المزيد", "More"), 0x6B6B6B, Image(systemName: "ellipsis")) { showSystemShare = true }
+                option(L("المزيد", "More"), .mutedGray, Image(systemName: "ellipsis")) { showSystemShare = true }
             }
             .padding(.top, 16)
             Spacer(minLength: 0)
@@ -57,10 +57,7 @@ struct ShareSheet: View {
         dismiss()
     }
 
-    private func option(_ label: String, _ rgb: UInt32?, _ icon: Image, action: @escaping () -> Void) -> some View {
-        let color = rgb.map {
-            Color(red: Double($0 >> 16 & 0xFF) / 255, green: Double($0 >> 8 & 0xFF) / 255, blue: Double($0 & 0xFF) / 255)
-        } ?? .brandPrimary
+    private func option(_ label: String, _ color: Color, _ icon: Image, action: @escaping () -> Void) -> some View {
         return Button(action: action) {
             VStack(spacing: 6) {
                 icon.renderingMode(.template).resizable().scaledToFit().frame(width: 24, height: 24)

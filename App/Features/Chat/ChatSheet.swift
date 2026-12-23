@@ -1,9 +1,6 @@
 import SafsafahCore
 import SwiftUI
 
-private let whatsAppGreen = Color(red: 0x25 / 255, green: 0xD3 / 255, blue: 0x66 / 255)
-private let messengerBlue = Color(red: 0, green: 0x84 / 255, blue: 1)
-
 func chatAvailable(_ settings: AppSettings?) -> Bool {
     ChatLinks.whatsappNumber(settings?.whatsApp).count >= 8 || ChatLinks.messengerURL(settings?.facebook) != nil
 }
@@ -17,7 +14,7 @@ struct ChatLauncher: View {
             Image("ic_brand_whatsapp").renderingMode(.template).resizable().scaledToFit()
                 .frame(width: 28, height: 28).foregroundStyle(.white)
                 .frame(width: 52, height: 52)
-                .background(whatsAppGreen, in: Circle())
+                .background(Color.whatsAppGreen, in: Circle())
                 .shadow(color: .black.opacity(0.25), radius: 5, y: 3)
         }
         .accessibilityLabel(L("تحدثي معنا", "Chat with us"))
@@ -57,7 +54,7 @@ struct ChatSheet: View {
                     if let messenger {
                         Button { open(messenger) } label: {
                             button(Image("ic_brand_messenger"), L("كلمينا على ماسنجر", "Message us on Messenger"),
-                                   tint: messengerBlue, text: .ink, background: .white)
+                                   tint: Color.messengerBlue, text: .ink, background: .white)
                         }
                     }
                 }
@@ -83,7 +80,7 @@ struct ChatSheet: View {
             Spacer(minLength: 0)
         }
         .padding(.horizontal, 16).padding(.vertical, 12)
-        .background(whatsAppGreen)
+        .background(Color.whatsAppGreen)
     }
 
     private func whatsApp(_ number: String?) -> some View {
@@ -120,7 +117,7 @@ struct ChatSheet: View {
                 if let link { open(link) }
             } label: {
                 button(Image("ic_brand_whatsapp"), L("ابدئي المحادثة على واتساب", "Start the chat on WhatsApp"),
-                       tint: .white, text: .white, background: whatsAppGreen)
+                       tint: .white, text: .white, background: Color.whatsAppGreen)
             }
         }
     }

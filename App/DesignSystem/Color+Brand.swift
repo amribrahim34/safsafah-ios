@@ -26,6 +26,9 @@ extension Color {
     static let heartColor = Color(argb: 0xFFEF4444)
     static let starColor = Color(argb: 0xFFF59E0B)
 
+    /// The teal of the cart stepper and "view cart".
+    static let cartTeal = Color(hex: 0x1A8077)
+
     // Messages and highlights.
     static let successText = Color(hex: 0x1B6B47)
     static let successFill = Color(hex: 0xE7F6EE)
