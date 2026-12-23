@@ -23,7 +23,7 @@ Left out of v1: Google sign-in and gift wheel.
   - MainActivity.kt
   - ui/{MainScreen,AppChrome,Localized}.kt, ui/theme/{Theme,Type}.kt
   - ui/components/{ProductCard,CartControls,TopToast,LanguageSwitch}.kt
-- [ ] 4. Home
+- [x] 4. Home
   - ui/home/HomeScreen.kt, ui/components/TrustSignals.kt
   - feature/product/data/repository/ProductRepositoryImpl.kt
 - [ ] 5. Catalog, search, filters, favorites

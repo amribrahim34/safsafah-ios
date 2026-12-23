@@ -28,7 +28,7 @@ struct RootView: View {
                 title(L("حسابي", "Account"))
                 LanguageSwitch().padding(.horizontal, 16)
             }
-        case .home: title(L("الرئيسية", "Home"))
+        case .home: HomeScreen()
         case .products: title(L("المنتجات", "Catalog"))
         case .cart: title(L("السلة", "Cart"))
         // Filled in by their own phases.

@@ -16,10 +16,14 @@ final class AppModel {
     let cart: CartStore
     let favorites: FavoriteStore
     let toast = ToastState()
+    let products: ProductRepository
+    let home: HomeModel
 
     var screen: Screen
     private(set) var cartItems: [CartItem]
     private(set) var favoriteIds: Set<String>
+    /// What the catalog shows when it opens.
+    var catalogFilters = CatalogFilters()
     /// How far the header has slid up, from 0 down to minus its height.
     var headerOffset: CGFloat = 0
 
@@ -28,7 +32,11 @@ final class AppModel {
         let cart = CartStore()
         let favorites = FavoriteStore()
         self.session = session
-        api = session.client()
+        let api = session.client()
+        self.api = api
+        let products = ProductRepository(api: api, favorites: favorites, session: session)
+        self.products = products
+        home = HomeModel(repository: products)
         self.cart = cart
         self.favorites = favorites
         // `-screen <name>` picks the first screen (used by CI screenshots).
@@ -37,6 +45,15 @@ final class AppModel {
         favoriteIds = Set(favorites.items.map(\.productId))
         cart.onChange = { [weak self] in self?.cartItems = $0 }
         favorites.onChange = { [weak self] in self?.favoriteIds = Set($0.map(\.productId)) }
+        // Signing in brings the account's wishlist; signing out empties the phone's.
+        session.observe { [products, favorites] state in
+            if state.isLoggedIn {
+                Task { @MainActor in await products.syncWishlist() }
+            } else {
+                favorites.clear()
+            }
+        }
+        Task { @MainActor in await products.syncWishlist() }
     }
 
     var cartCount: Int { cartItems.reduce(0) { $0 + $1.qty } }
@@ -65,10 +82,24 @@ final class AppModel {
     func setQty(_ product: Product, _ qty: Int) { cart.setQty(productId: product.id, qty) }
 
     func toggleFavorite(_ product: Product) {
-        if favorites.contains(product.id) {
-            favorites.remove(productId: product.id)
-        } else {
-            favorites.add([Favorite(product)])
-        }
+        Task { @MainActor in await products.toggleFavorite(product) }
+    }
+
+    func openCatalog(_ filters: CatalogFilters = CatalogFilters()) {
+        catalogFilters = filters
+        navigate(.products)
+    }
+
+    var cardActions: CardActions {
+        CardActions(
+            // The product page arrives in phase 6.
+            onOpen: { _ in }, onToggleFavorite: toggleFavorite, onAddToCart: addToCart,
+            onOrderNow: session.isLoggedIn ? nil : { [weak self] product in
+                guard let self else { return }
+                addToCart(product)
+                if product.inStock { navigate(.checkout) }
+            },
+            qty: qty, onChangeQty: setQty
+        )
     }
 }
