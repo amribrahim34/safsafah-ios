@@ -244,11 +244,6 @@ private struct ZoomableImage: View {
     var body: some View {
         GeometryReader { geometry in
             let size = geometry.size
-            func clamp(_ raw: CGSize, _ scale: CGFloat) -> CGSize {
-                let maxX = size.width * (scale - 1) / 2
-                let maxY = size.height * (scale - 1) / 2
-                return CGSize(width: min(max(raw.width, -maxX), maxX), height: min(max(raw.height, -maxY), maxY))
-            }
             AsyncImage(url: URL(string: url)) { image in
                 image.resizable().scaledToFit()
             } placeholder: {
@@ -269,7 +264,7 @@ private struct ZoomableImage: View {
                     let start = startScale ?? scale
                     startScale = start
                     scale = min(max(start * value.magnification, 1), 5)
-                    offset = clamp(offset, scale)
+                    offset = clamp(offset, in: size)
                 }
                 .onEnded { _ in startScale = nil })
             .gesture(DragGesture()
@@ -277,10 +272,17 @@ private struct ZoomableImage: View {
                     let start = startOffset ?? offset
                     startOffset = start
                     offset = clamp(CGSize(width: start.width + value.translation.width,
-                                          height: start.height + value.translation.height), scale)
+                                          height: start.height + value.translation.height), in: size)
                 }
                 .onEnded { _ in startOffset = nil }, including: scale > 1 ? .all : .subviews)
         }
         .accessibilityLabel(label)
+    }
+
+    /// Keeps the zoomed picture from being dragged off the screen.
+    private func clamp(_ raw: CGSize, in size: CGSize) -> CGSize {
+        let maxX = size.width * (scale - 1) / 2
+        let maxY = size.height * (scale - 1) / 2
+        return CGSize(width: min(max(raw.width, -maxX), maxX), height: min(max(raw.height, -maxY), maxY))
     }
 }
