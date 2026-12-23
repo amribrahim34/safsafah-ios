@@ -1,22 +1,6 @@
 import SafsafahCore
 import SwiftUI
 
-let routineSand = Color(red: 0xFA / 255, green: 0xF7 / 255, blue: 0xF2 / 255)
-
-struct Pill: View {
-    let text: String
-    let background: Color
-    let color: Color
-    var border: Color?
-
-    var body: some View {
-        Text(text).font(.cairo(12, .semiBold)).foregroundStyle(color)
-            .padding(.horizontal, 10).padding(.vertical, 4)
-            .background(background, in: Capsule())
-            .overlay { if let border { Capsule().stroke(border, lineWidth: 1) } }
-    }
-}
-
 struct RoutineCard: View {
     let routine: RoutineSummary
     let onOpen: () -> Void
@@ -32,7 +16,7 @@ struct RoutineCard: View {
                 if !routine.previewImages.isEmpty {
                     HStack(spacing: 1) {
                         ForEach(routine.previewImages, id: \.self) { url in
-                            AsyncImage(url: URL(string: url)) { $0.resizable().scaledToFit() } placeholder: { Color.clear }
+                            RemoteImage(url: url)
                                 .padding(8)
                                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                                 .background(Color.white)
@@ -43,8 +27,7 @@ struct RoutineCard: View {
                 }
                 VStack(alignment: .leading, spacing: 0) {
                     HStack {
-                        Pill(text: routine.isHair ? L("شعر", "Hair") : L("بشرة", "Skin"),
-                             background: .primaryLight, color: .primaryDark)
+                        Pill(text: routine.isHair ? L("شعر", "Hair") : L("بشرة", "Skin"))
                         Spacer()
                         Text(L("\(routine.stepsCount) خطوات", "\(routine.stepsCount) steps"))
                             .font(.cairo(14, .bold)).foregroundStyle(Color.brandPrimary)
@@ -56,7 +39,7 @@ struct RoutineCard: View {
                     }
                     if !concerns.isEmpty {
                         FlowLayout {
-                            ForEach(concerns) { Pill(text: $0.name(isArabic), background: routineSand, color: .textPrimary) }
+                            ForEach(concerns) { Pill(text: $0.name(isArabic), background: .sand, color: .textPrimary) }
                         }
                         .padding(.top, 10)
                     }
@@ -88,22 +71,5 @@ struct RoutineCard: View {
         }
         .buttonStyle(.plain)
         .disabled(routine.slug(isArabic).isEmpty)
-    }
-}
-
-struct PillChip: View {
-    let label: String
-    let selected: Bool
-    let action: () -> Void
-
-    var body: some View {
-        Button(action: action) {
-            Text(label).font(.cairo(14, .bold)).foregroundStyle(selected ? Color.white : .primaryDark)
-                .padding(.horizontal, 18).frame(minHeight: 40)
-                .background(selected ? Color.brandPrimary : .white, in: Capsule())
-                .overlay(Capsule().stroke(selected ? Color.brandPrimary : .dividerLine, lineWidth: 1))
-        }
-        .buttonStyle(.plain)
-        .accessibilityAddTraits(selected ? .isSelected : [])
     }
 }

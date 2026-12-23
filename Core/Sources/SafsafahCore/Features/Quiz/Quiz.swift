@@ -302,3 +302,18 @@ public final class QuizModel {
         drafts.write(QuizDraft(state.answers, step: state.step, finished: state.showResults))
     }
 }
+
+/// The ingredients to offer: the first `shown` plus whatever is already picked, or the matches
+/// for what was typed.
+public func visibleIngredients(
+    _ all: [FilterOption], query: String, selected: Set<Int>, shown: Int = 16, maxMatches: Int = 40
+) -> [FilterOption] {
+    let text = query.trimmed
+    guard text.isEmpty else {
+        return Array(all.filter {
+            $0.nameEn.localizedCaseInsensitiveContains(text) || $0.nameAr.contains(text)
+        }.prefix(maxMatches))
+    }
+    var seen = Set<Int>()
+    return (all.filter { selected.contains($0.id) } + all.prefix(shown)).filter { seen.insert($0.id).inserted }
+}

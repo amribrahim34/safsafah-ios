@@ -18,7 +18,7 @@ struct RoutinesScreen: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.horizontal, 16).padding(.vertical, 20)
-                .background(routineSand)
+                .background(Color.sand)
 
                 HStack(spacing: 8) {
                     filter(nil, L("الكل", "All"))
@@ -53,25 +53,6 @@ struct RoutinesScreen: View {
     }
 
     private func filter(_ target: String?, _ label: String) -> some View {
-        PillChip(label: label, selected: model.target == target) { model.loadList(target: target) }
-    }
-}
-
-struct MessageWithAction: View {
-    let message: String
-    let action: String
-    let onAction: () -> Void
-
-    var body: some View {
-        VStack(spacing: 12) {
-            Text(message).font(.cairo(16)).foregroundStyle(Color.textSecondary).multilineTextAlignment(.center)
-            Button(action: onAction) {
-                Text(action).font(.cairo(14, .bold)).foregroundStyle(.white)
-                    .padding(.horizontal, 24).frame(height: 40)
-                    .background(Color.brandPrimary, in: Capsule())
-            }
-        }
-        .padding(32)
-        .frame(maxWidth: .infinity)
+        SelectableChip(label: label, isSelected: model.target == target) { model.loadList(target: target) }
     }
 }
