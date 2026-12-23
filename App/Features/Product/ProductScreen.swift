@@ -174,7 +174,7 @@ struct ProductScreen: View {
                 CartStepperControl(qty: qty, onChangeQty: { app.setQty(product, $0) }, color: .brandPrimary, height: 50) {
                     EmptyView()
                 }
-                Button { app.navigate(.cart) } label: {
+                Button { app.cartOpen = true } label: {
                     barButton("checkmark.circle.fill", L("في السلة · عرض السلة", "In cart · View cart"),
                               Color(red: 0x1A / 255, green: 0x80 / 255, blue: 0x77 / 255))
                 }

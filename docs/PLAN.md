@@ -33,7 +33,7 @@ Left out of v1: Google sign-in and gift wheel.
 - [x] 6. Product details + media
   - feature/product/presentation/{ProductScreens,ProductMediaGallery,ProductViewModel}.kt
   - feature/product/domain/usecase/GetProductDetailsUseCase.kt
-- [ ] 7. Cart + checkout (guest and signed-in, promo, points, cash on delivery)
+- [x] 7. Cart + checkout (guest and signed-in, promo, points, cash on delivery)
   - feature/cart/presentation/{CartScreens,CartViewModel}.kt
 - [ ] 8. Account + email/mobile sign-in, delete account (needs a new Laravel endpoint)
   - ui/AccountScreen.kt

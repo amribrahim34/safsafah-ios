@@ -24,6 +24,7 @@ struct RootView: View {
             if showChrome { BottomBar(app: app) }
         }
         .background(Color.screenBackground)
+        .overlay { CartDrawer() }
         .overlay(alignment: .top) { TopToastHost(state: app.toast) }
     }
 
@@ -37,9 +38,10 @@ struct RootView: View {
             }
         case .home: HomeScreen()
         case .products: CatalogScreen()
-        case .cart: title(L("السلة", "Cart"))
+        case .cart: CartScreen(onClose: { app.navigate(.products) }, onCheckout: { app.navigate(.checkout) })
+        case .checkout: CheckoutScreen()
         case .favorites: FavoritesScreen()
-        case .quiz, .collaborate, .routines, .checkout: EmptyView()
+        case .quiz, .collaborate, .routines: EmptyView()
         }
     }
 

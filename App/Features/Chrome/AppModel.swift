@@ -8,6 +8,12 @@ enum Screen: String {
     case cards
 }
 
+/// Why the sign-in sheet was opened.
+enum AuthReason: String, Identifiable {
+    case general, promo, saveQuiz, collaborate
+    var id: String { rawValue }
+}
+
 /// What the whole app shares: where the shopper is, the cart, favorites, session and toast.
 @Observable
 final class AppModel {
@@ -22,6 +28,10 @@ final class AppModel {
     var screen: Screen
     /// The open product page; it covers every screen.
     var productId: String?
+    var cartOpen = false
+    /// Set to open the sign-in sheet.
+    var authReason: AuthReason?
+    let checkout: CheckoutModel
     private(set) var cartItems: [CartItem]
     private(set) var favoriteProducts: [Product]
     private(set) var favoriteIds: Set<String>
@@ -41,6 +51,8 @@ final class AppModel {
         home = HomeModel(repository: products)
         let catalog = CatalogModel(repository: products, session: session)
         self.catalog = catalog
+        let checkout = CheckoutModel(orders: OrderRepository(api: api, session: session), cart: cart, session: session)
+        self.checkout = checkout
         self.cart = cart
         self.favorites = favorites
         // `-screen <name>` picks the first screen (used by CI screenshots).
@@ -48,13 +60,16 @@ final class AppModel {
         cartItems = cart.items
         favoriteProducts = favorites.items.map { $0.toProduct() }
         favoriteIds = Set(favorites.items.map(\.productId))
-        cart.onChange = { [weak self] in self?.cartItems = $0 }
+        cart.onChange = { [weak self] in
+            self?.cartItems = $0
+            checkout.cartChanged()
+        }
         favorites.onChange = { [weak self] items in
             self?.favoriteProducts = items.map { $0.toProduct() }
             self?.favoriteIds = Set(items.map(\.productId))
         }
         // Signing in brings the account's wishlist; signing out empties the phone's.
-        session.observe { [products, favorites, catalog] state in
+        session.observe { [products, favorites, catalog, checkout] state in
             Task { @MainActor in
                 if state.isLoggedIn {
                     await products.syncWishlist()
@@ -62,6 +77,7 @@ final class AppModel {
                     favorites.clear()
                 }
                 catalog.sessionChanged()
+                checkout.sessionChanged()
             }
         }
         Task { @MainActor in await products.syncWishlist() }
@@ -77,6 +93,7 @@ final class AppModel {
 
     func navigate(_ screen: Screen) {
         productId = nil
+        cartOpen = false
         headerOffset = 0
         self.screen = screen
     }
