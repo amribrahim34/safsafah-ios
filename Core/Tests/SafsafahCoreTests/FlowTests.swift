@@ -30,6 +30,7 @@ private final class FakeOrders: OrderService {
 final class CheckoutFlowTests: XCTestCase {
     private let orders = FakeOrders()
     private let session = FakeSession()
+    private let recorded = RecordingSink()
     private var cart: CartStore!
     private var flow: CheckoutFlow!
 
@@ -39,7 +40,8 @@ final class CheckoutFlowTests: XCTestCase {
         cart.add(CartItem(productId: "1", productNameAr: "", productNameEn: "", price: 100, qty: 1,
                           imageUrl: "", brandAr: "", brandEn: ""))
         flow = CheckoutFlow(orders: orders, cart: cart, session: session,
-                            pendingPromo: PendingPromoStore(defaults: defaults))
+                            pendingPromo: PendingPromoStore(defaults: defaults),
+                            analytics: Analytics([recorded]))
     }
 
     func testGuestCodeIsAppliedAfterSigningIn() async {
@@ -60,6 +62,7 @@ final class CheckoutFlowTests: XCTestCase {
         await flow.placeOrder(name: "n", address: "a", phone: "01012345678", notes: "")
         XCTAssertEqual(flow.state.placedOrder?.id, 7)
         XCTAssertTrue(cart.items.isEmpty)
+        XCTAssertEqual(recorded.names, ["add_payment_info", "purchase"])
     }
 
     func testAFailedOrderKeepsTheCart() async {
@@ -67,6 +70,7 @@ final class CheckoutFlowTests: XCTestCase {
         orders.failure = APIError.server(status: 422, message: "sold out")
         await flow.placeOrder(name: "n", address: "a", phone: "01012345678", notes: "")
         XCTAssertEqual(flow.state.error, "sold out")
+        XCTAssertEqual(recorded.names, ["add_payment_info"])
         XCTAssertFalse(flow.state.isPlacingOrder)
         XCTAssertEqual(cart.items.count, 1)
     }

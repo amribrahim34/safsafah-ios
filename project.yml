@@ -17,6 +17,8 @@ targets:
       path: App/Info.plist
       properties:
         CFBundleDevelopmentRegion: ar
+        PostHogKey: "$(POSTHOG_KEY)"
+        PostHogHost: "$(POSTHOG_HOST)"
         CFBundleLocalizations: [ar, en]
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
@@ -37,6 +39,9 @@ targets:
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         MARKETING_VERSION: "1.0"
         CURRENT_PROJECT_VERSION: "1"
+        # Given to the release build; empty means no analytics are sent.
+        POSTHOG_KEY: ""
+        POSTHOG_HOST: ""
     scheme:
       testTargets: [SafsafahUITests]
   SafsafahUITests:

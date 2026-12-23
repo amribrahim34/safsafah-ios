@@ -7,6 +7,7 @@ import SafsafahCore
 final class AppModel {
     let router = AppRouter()
     let toast = ToastState()
+    let analytics = AnalyticsSetup.make()
     let cart: CartModel
     let favorites: FavoritesModel
 
@@ -39,15 +40,15 @@ final class AppModel {
         let routines = RoutineRepository(api: api)
         let checkout = CheckoutStore(flow: CheckoutFlow(
             orders: OrderRepository(api: api, session: session), cart: cartStore, session: session,
-            pendingPromo: PendingPromoStore()
+            pendingPromo: PendingPromoStore(), analytics: analytics
         ))
 
         self.session = session
         self.products = products
         self.checkout = checkout
         auth = AuthRepository(api: api, session: session)
-        cart = CartModel(store: cartStore, toast: toast) { checkout.cartChanged() }
-        favorites = FavoritesModel(store: favoriteStore, repository: products)
+        cart = CartModel(store: cartStore, toast: toast, analytics: analytics) { checkout.cartChanged() }
+        favorites = FavoritesModel(store: favoriteStore, repository: products, analytics: analytics)
         home = HomeModel(repository: products)
         catalog = CatalogModel(repository: products, session: session)
         routineModel = RoutineModel(repository: routines)
@@ -58,9 +59,11 @@ final class AppModel {
             matchProducts: { try await products.products($0) }
         ))
         user = session.state.user
+        if let user { analytics.identify(userId: user.id) }
 
         // Signing in brings the account's wishlist; signing out empties the phone's.
-        session.observe { [weak self, products, favoriteStore, catalog, checkout] state in
+        session.observe { [weak self, analytics, products, favoriteStore, catalog, checkout] state in
+            if let id = state.user?.id { analytics.identify(userId: id) } else { analytics.reset() }
             Task { @MainActor in
                 self?.user = state.user
                 if state.isLoggedIn {

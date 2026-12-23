@@ -54,6 +54,7 @@ struct ProductScreen: View {
         let isArabic = AppLanguage.current() == .ar
         return VStack(spacing: 0) {
             topBar(product, isArabic)
+                .onAppear { app.analytics.track(.viewItem(AnalyticsItem(product))) }
 
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {

@@ -109,6 +109,7 @@ struct AuthSheet: View {
                 } else {
                     try await app.auth.register(name: name, email: email, phone: phone, password: password)
                 }
+                app.analytics.track(isLogin ? .login(method: "email") : .signUp(method: "email"))
                 toast.show(reason == .saveQuiz
                     ? L("تم تسجيل الدخول، وجارٍ حفظ ملف بشرتك", "Signed in, saving your skin profile")
                     : L("تم تسجيل الدخول", "Signed in"))

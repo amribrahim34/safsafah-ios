@@ -43,3 +43,9 @@ Views take only what they use from the environment (`AppRouter`, `CartModel`, `F
 `UITests/` taps through the main flows on a simulator in CI. The app is launched with `-uitest YES`, which
 empties its storage and answers every API call from `Core/.../Testing/FakeServer.swift`, so nothing reaches
 production. A new API call in a tested flow needs an answer there. Failure screenshots land in `out/`.
+
+## Analytics
+
+Report through `Analytics` with an `AnalyticsEvent` (GA4 names, as on Android). A destination is an
+`AnalyticsSink`, chosen in `Composition/AnalyticsSetup`. PostHog is on when the build is given
+`POSTHOG_KEY` (and `POSTHOG_HOST` for the EU cloud); UI tests never send.

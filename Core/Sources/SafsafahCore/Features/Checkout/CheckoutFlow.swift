@@ -27,9 +27,14 @@ public final class CheckoutFlow {
     private let cart: CartStore
     private let session: SessionStatus
     private let pendingPromo: PendingPromoStore
+    private let analytics: Analytics
     private var applyAfterLogin = false
 
-    public init(orders: OrderService, cart: CartStore, session: SessionStatus, pendingPromo: PendingPromoStore) {
+    public init(
+        orders: OrderService, cart: CartStore, session: SessionStatus, pendingPromo: PendingPromoStore,
+        analytics: Analytics = Analytics()
+    ) {
+        self.analytics = analytics
         self.orders = orders
         self.cart = cart
         self.session = session
@@ -65,6 +70,7 @@ public final class CheckoutFlow {
         reset()
         await loadPoints()
         await restorePromo()
+        analytics.track(.beginCheckout(cart.items.map(AnalyticsItem.init)))
     }
 
     public func setUsePoints(_ on: Bool) {
@@ -112,12 +118,15 @@ public final class CheckoutFlow {
     public func placeOrder(name: String, address: String, phone: String, notes: String) async {
         let items = cart.items
         guard !items.isEmpty, !state.isPlacingOrder, !state.isApplyingPromo else { return }
+        let reported = items.map(AnalyticsItem.init)
+        analytics.track(.addPaymentInfo(type: "cod", items: reported))
         state.isPlacingOrder = true
         state.error = nil
         let info = CheckoutInfo(name: name.trimmed, mobile: phone.trimmed, address: address.trimmed,
                                 notes: notes.nonBlank?.trimmed, usePoints: state.usePoints && session.isLoggedIn)
         do {
             let order = try await orders.placeOrder(info, items: items)
+            analytics.track(.purchase(orderId: order.id, value: order.total, shipping: order.shipping, items: reported))
             if state.promo?.code.caseInsensitiveCompare(savedCode) == .orderedSame { pendingPromo.code = "" }
             cart.clear()
             state.placedOrder = order

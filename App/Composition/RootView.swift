@@ -38,6 +38,9 @@ struct RootView: View {
             if showChrome { BottomBar() }
         }
         .background(Color.screenBackground)
+        .onChange(of: router.screen, initial: true) {
+            app.analytics.track(.screen(router.screen.rawValue.capitalized))
+        }
         .overlay { CartDrawer() }
         .sheet(item: Binding(get: { router.authReason }, set: { router.authReason = $0 })) { AuthSheet(reason: $0) }
         .sheet(item: Binding(get: { router.shareTarget }, set: { router.shareTarget = $0 })) { ShareSheet(target: $0) }
