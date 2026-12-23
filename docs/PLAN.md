@@ -30,7 +30,7 @@ Left out of v1: Google sign-in and gift wheel.
   - feature/product/presentation/{CatalogScreen,FilterSheet,ProductViewModel,ProductScreens}.kt
   - feature/product/domain/repository/ProductRepository.kt
   - feature/product/domain/usecase/GetProductsUseCase.kt
-- [ ] 6. Product details + media
+- [x] 6. Product details + media
   - feature/product/presentation/{ProductScreens,ProductMediaGallery,ProductViewModel}.kt
   - feature/product/domain/usecase/GetProductDetailsUseCase.kt
 - [ ] 7. Cart + checkout (guest and signed-in, promo, points, cash on delivery)

@@ -5,3 +5,4 @@
 - Phase 3: `AppModel` (screen, cart, favorites, toast) is in the environment; scrolling pages use `ChromeScrollView`; `-screen cards` is a CI-only card gallery.
 - Phase 4: `ProductRepository` (Core) owns favorites/wishlist; `app.openCatalog(filters)` calls `app.catalog.showOnly`; `userMessage(error)` for UI errors; `TrustStrip`/`TrustList` are ready.
 - Phase 5: `CatalogModel` (app.catalog) + `FilterSheet`; `FlowLayout` in Components.
+- Phase 6: `app.productId` opens `ProductScreen`. Share uses system ShareLink until phase 11; "View cart" goes to the cart tab until phase 7 adds the drawer.

@@ -6,14 +6,21 @@ struct RootView: View {
 
     var body: some View {
         // Checkout has its own back row and no bars.
-        let showChrome = app.screen != .checkout
+        let showChrome = app.screen != .checkout && app.productId == nil
         VStack(spacing: 0) {
             if showChrome {
                 TopBar(app: app)
                     .padding(.top, app.headerOffset)
                     .clipped()
             }
-            content.frame(maxWidth: .infinity, maxHeight: .infinity)
+            Group {
+                if let id = app.productId {
+                    ProductScreen(id: id).id(id)
+                } else {
+                    content
+                }
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
             if showChrome { BottomBar(app: app) }
         }
         .background(Color.screenBackground)

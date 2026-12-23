@@ -20,6 +20,8 @@ final class AppModel {
     let home: HomeModel
 
     var screen: Screen
+    /// The open product page; it covers every screen.
+    var productId: String?
     private(set) var cartItems: [CartItem]
     private(set) var favoriteProducts: [Product]
     private(set) var favoriteIds: Set<String>
@@ -67,7 +69,14 @@ final class AppModel {
 
     var cartCount: Int { cartItems.reduce(0) { $0 + $1.qty } }
 
+    /// The copy of a product some list already has, to show while its details load.
+    func listed(_ id: String) -> Product? {
+        let lists = [catalog.products, home.newArrivals, home.bestSellers] + home.sections.map(\.products)
+        return lists.joined().first { $0.id == id && !$0.descriptionAr.isEmpty }
+    }
+
     func navigate(_ screen: Screen) {
+        productId = nil
         headerOffset = 0
         self.screen = screen
     }
@@ -101,8 +110,7 @@ final class AppModel {
 
     var cardActions: CardActions {
         CardActions(
-            // The product page arrives in phase 6.
-            onOpen: { _ in }, onToggleFavorite: toggleFavorite, onAddToCart: addToCart,
+            onOpen: { [weak self] in self?.productId = $0.id }, onToggleFavorite: toggleFavorite, onAddToCart: addToCart,
             onOrderNow: session.isLoggedIn ? nil : { [weak self] product in
                 guard let self else { return }
                 addToCart(product)
