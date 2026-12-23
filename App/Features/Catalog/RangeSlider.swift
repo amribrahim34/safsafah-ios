@@ -2,7 +2,7 @@ import SafsafahCore
 import SwiftUI
 
 /// Two thumbs over 0...priceCeiling. An end left at its limit means "no limit".
-private struct RangeSlider: View {
+struct RangeSlider: View {
     @Binding var filters: CatalogFilters
     private let thumb: CGFloat = 20
 
