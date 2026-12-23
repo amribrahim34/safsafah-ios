@@ -1,0 +1,24 @@
+{
+ "data": [
+  {
+   "id": 1,
+   "nameAr": "حمض الهيالورونيك",
+   "nameEn": "Hyaluronic Acid",
+   "slugAr": "حمض-الهيالورونيك",
+   "slugEn": "hyaluronic-acid",
+   "productsCount": 149,
+   "isIndexable": true,
+   "updated_at": null
+  },
+  {
+   "id": 2,
+   "nameAr": "فيتامين سي",
+   "nameEn": "Vitamin C",
+   "slugAr": "فيتامين-سي",
+   "slugEn": "vitamin-c",
+   "productsCount": 47,
+   "isIndexable": true,
+   "updated_at": null
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+*.xcodeproj
+App/Info.plist
+.build
+build
+out
+.env
+GoogleService-Info.plist
+*.p8
+*.p12
+*.mobileprovision
+.claude/settings.local.json

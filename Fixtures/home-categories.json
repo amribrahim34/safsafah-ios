@@ -1,0 +1,18 @@
+{
+ "data": [
+  {
+   "id": 1,
+   "nameAr": "مستحضرات العناية بالبشرة",
+   "nameEn": "Skin Care",
+   "image": "https://api.safsafah.com/storage/categories/skin-care1.png",
+   "updated_at": "2026-12-06T04:06:40.000000Z"
+  },
+  {
+   "id": 2,
+   "nameAr": "منظفات الوجه",
+   "nameEn": "Facial Cleansers",
+   "image": "https://api.safsafah.com/storage/categories/facial-cleansers7.png",
+   "updated_at": "2026-12-06T04:07:11.000000Z"
+  }
+ ]
+}

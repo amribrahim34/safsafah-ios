@@ -1,0 +1,373 @@
+{
+ "data": [
+  {
+   "key": "winterMoisturizers",
+   "kind": "category",
+   "id": 33,
+   "titleAr": "مرطبات الشتاء",
+   "titleEn": "Winter Moisturizers",
+   "categoryIds": [
+    33
+   ],
+   "brandIds": [],
+   "products": [
+    {
+     "id": 122,
+     "nameAr": "دكتور ألثيا كريم 345 ريليف لتهدئة وترميم البشرة الحساسة 50 مل",
+     "nameEn": "Dr. Althea 345 Relief Cream 50ml",
+     "slugAr": "دكتور-ألثيا-كريم-345-ريليف-لتهدئة-وترميم-البشرة-الحساسة-50-مل",
+     "slugEn": "dr-althea-345-relief-cream-50ml",
+     "descriptionAr": "<p>كريم&nbsp;كوري&nbsp;مهدئ&nbsp;بتركيبة&nbsp;345&nbsp;يساعد&nbsp;على&nbsp;تهدئة",
+     "descriptionEn": "<p>A&nbsp;soothing&nbsp;Korean&nbsp;cream&nbsp;with&nbsp;the&nbsp;345&nbsp;formu",
+     "categories": [
+      {
+       "id": 1,
+       "nameAr": "مستحضرات العناية بالبشرة",
+       "nameEn": "Skin Care",
+       "image": "https://api.safsafah.com/storage/categories/skin-care1.png",
+       "updated_at": "2026-12-06T04:06:40.000000Z"
+      },
+      {
+       "id": 33,
+       "nameAr": "لوشن ومرطب",
+       "nameEn": "Lotion & Moisturizer",
+       "image": "https://api.safsafah.com/storage/categories/lotion-moisturizer2.png",
+       "updated_at": "2026-12-06T04:10:02.000000Z"
+      }
+     ],
+     "brand": {
+      "id": 25,
+      "nameAr": "دكتور ألثيا",
+      "nameEn": "Dr. Althea",
+      "logo": "https://api.safsafah.com/storage/brands/dr-althea3.png",
+      "updated_at": "2026-12-01T10:29:16.000000Z"
+     },
+     "activeIngredients": [
+      {
+       "id": 12,
+       "nameAr": "البانثينول",
+       "nameEn": "Panthenol",
+       "slugAr": "بانثينول",
+       "slugEn": "panthenol",
+       "productsCount": 93,
+       "isIndexable": true,
+       "updated_at": "2026-12-06T13:30:41.000000Z"
+      },
+      {
+       "id": 16,
+       "nameAr": "السنتيلا أسياتيكا (السيكا)",
+       "nameEn": "Centella Asiatica (Cica)",
+       "slugAr": "سنتيلا-أسياتيكا",
+       "slugEn": "centella-asiatica",
+       "productsCount": 105,
+       "isIndexable": true,
+       "updated_at": "2026-12-06T13:31:00.000000Z"
+      }
+     ],
+     "productType": "skin",
+     "skinTypes": [
+      {
+       "id": 5,
+       "nameAr": "بشرة حساسة",
+       "nameEn": "Sensitive Skin",
+       "target": "skin"
+      },
+      {
+       "id": 6,
+       "nameAr": "جميع أنواع البشرة",
+       "nameEn": "all skin types",
+       "target": "skin"
+      }
+     ],
+     "skinConcerns": [
+      {
+       "id": 1,
+       "nameAr": "حب الشباب",
+       "nameEn": "Acne & Breakouts",
+       "target": "skin",
+       "slugAr": "حب-الشباب",
+       "slugEn": "acne",
+       "productsCount": 42,
+       "isIndexable": true,
+       "updated_at": "2026-12-06T13:46:45.000000Z"
+      },
+      {
+       "id": 7,
+       "nameAr": "الاحمرار والبشرة المتهيجة",
+       "nameEn": "Redness & Irritated Skin",
+       "target": "skin",
+       "slugAr": "الاحمرار-والبشرة-الحساسة",
+       "slugEn": "redness-sensitive-skin",
+       "productsCount": 138,
+       "isIndexable": true,
+       "updated_at": "2026-12-06T13:50:09.000000Z"
+      }
+     ],
+     "hairTypes": [],
+     "hairConcerns": [],
+     "brandId": 25,
+     "price": 1250,
+     "originalPrice": 1250,
+     "discount": null,
+     "discountPercentage": null,
+     "finalPrice": 1250,
+     "image": "https://api.safsafah.com/storage/products/dr-althea-345-relief-cream-50ml7.jpg",
+     "images": [
+      "https://api.safsafah.com/storage/products/dr-althea-345-relief-cream-50ml7.jpg",
+      "https://api.safsafah.com/storage/products/122/f5905c77-9454-4f17-9807-f2445e7359"
+     ],
+     "video_url": null,
+     "sku": "DRAL0001",
+     "gtin": "8809447251394",
+     "inStock": true,
+     "rating": 0,
+     "isInWishlist": false,
+     "isRecommended": false,
+     "ratingCount": 0,
+     "updated_at": "2026-12-22T14:34:43.000000Z"
+    },
+    {
+     "id": 762,
+     "nameAr": "سيرافي كريم مرطب للوجه والجسم للبشرة الجافة إلى الجافة جداً بالسيراميد وحمض الهي",
+     "nameEn": "CeraVe Moisturising Cream for Dry to Very Dry Skin with Ceramides and Hyaluronic",
+     "slugAr": "سيرافي-كريم-مرطب-للوجه-والجسم-للبشرة-الجافة-إلى-جدا-بالسيراميد-وحمض-الهيالورونيك",
+     "slugEn": "cerave-moisturising-cream-for-dry-to-very-skin-with-ceramides-and-hyaluronic-aci",
+     "descriptionAr": "<p>العبوة&nbsp;الكبيرة&nbsp;من&nbsp;كريم&nbsp;سيرافي&nbsp;المرطب&nbsp;الغني&nbsp",
+     "descriptionEn": "<p>The&nbsp;large&nbsp;size&nbsp;of&nbsp;CeraVe&#39;s&nbsp;rich&nbsp;moisturisin",
+     "categories": [
+      {
+       "id": 1,
+       "nameAr": "مستحضرات العناية بالبشرة",
+       "nameEn": "Skin Care",
+       "image": "https://api.safsafah.com/storage/categories/skin-care1.png",
+       "updated_at": "2026-12-06T04:06:40.000000Z"
+      },
+      {
+       "id": 14,
+       "nameAr": "الاستحمام والجسم",
+       "nameEn": "Bath & Body",
+       "image": "https://api.safsafah.com/storage/categories/bath-body8.png",
+       "updated_at": "2026-12-06T04:11:32.000000Z"
+      }
+     ],
+     "brand": {
+      "id": 106,
+      "nameAr": "سيرافي",
+      "nameEn": "CeraVe",
+      "logo": "https://api.safsafah.com/storage/brands/cerave.png",
+      "updated_at": "2026-12-17T11:02:36.000000Z"
+     },
+     "activeIngredients": [
+      {
+       "id": 1,
+       "nameAr": "حمض الهيالورونيك",
+       "nameEn": "Hyaluronic Acid",
+       "slugAr": "حمض-الهيالورونيك",
+       "slugEn": "hyaluronic-acid",
+       "productsCount": 149,
+       "isIndexable": true,
+       "updated_at": "2026-12-06T13:26:15.000000Z"
+      },
+      {
+       "id": 8,
+       "nameAr": "السيراميد",
+       "nameEn": "Ceramides",
+       "slugAr": "سيراميد",
+       "slugEn": "ceramides",
+       "productsCount": 75,
+       "isIndexable": true,
+       "updated_at": "2026-12-06T13:30:20.000000Z"
+      }
+     ],
+     "productType": "skin",
+     "skinTypes": [
+      {
+       "id": 1,
+       "nameAr": "بشرة جافة",
+       "nameEn": "Dry Skin",
+       "target": "skin"
+      },
+      {
+       "id": 5,
+       "nameAr": "بشرة حساسة",
+       "nameEn": "Sensitive Skin",
+       "target": "skin"
+      }
+     ],
+     "skinConcerns": [
+      {
+       "id": 26,
+       "nameAr": "البشرة الجافة",
+       "nameEn": "Dry & Dehydrated Skin",
+       "target": "skin",
+       "slugAr": "البشرة-الجافة-والمجهدة",
+       "slugEn": "dry-dehydrated-skin",
+       "productsCount": 303,
+       "isIndexable": true,
+       "updated_at": "2026-12-06T13:52:40.000000Z"
+      },
+      {
+       "id": 29,
+       "nameAr": "اصلاح حاجز البشره",
+       "nameEn": "Skin Barrier Repair",
+       "target": "skin",
+       "slugAr": "اصلاح-حاجز-البشره",
+       "slugEn": "skin-barrier-repair",
+       "productsCount": 37,
+       "isIndexable": false,
+       "updated_at": "2026-06-04T14:56:19.000000Z"
+      }
+     ],
+     "hairTypes": [],
+     "hairConcerns": [],
+     "brandId": 106,
+     "price": 990,
+     "originalPrice": 990,
+     "discount": null,
+     "discountPercentage": null,
+     "finalPrice": 990,
+     "image": "https://api.safsafah.com/storage/products/762/aa871b6c-cca9-4068-8fa2-eca803f22f",
+     "images": [
+      "https://api.safsafah.com/storage/products/762/aa871b6c-cca9-4068-8fa2-eca803f22f"
+     ],
+     "video_url": null,
+     "sku": "CERV0006",
+     "gtin": "3337875597388",
+     "inStock": true,
+     "rating": 0,
+     "isInWishlist": false,
+     "isRecommended": false,
+     "ratingCount": 0,
+     "updated_at": "2026-12-22T14:25:52.000000Z"
+    }
+   ]
+  },
+  {
+   "key": "sunscreen",
+   "kind": "category",
+   "id": 19,
+   "titleAr": "واقي الشمس",
+   "titleEn": "Sunscreen",
+   "categoryIds": [
+    19
+   ],
+   "brandIds": [],
+   "products": [
+    {
+     "id": 733,
+     "nameAr": "بيوديرما بيجمينتو ديلي كير كريم نهاري مفتح بفيتامين سي وحماية SPF 50+ 40 مل",
+     "nameEn": "Bioderma Pigmentbio Daily Care SPF50+ Brightening Cream for Dark Spots 40ml",
+     "slugAr": "بيوديرما-بيجمينتو-ديلي-كير-كريم-نهاري-مفتح-بفيتامين-سي-وحماية-spf-50-40-مل",
+     "slugEn": "bioderma-pigmentbio-daily-care-spf50-brightening-cream-for-dark-spots-40ml",
+     "descriptionAr": "<p>كريم&nbsp;نهاري&nbsp;من&nbsp;بيوديرما،&nbsp;من&nbsp;سلسلة&nbsp;بيجمينتو،&nbsp",
+     "descriptionEn": "<p>Daily&nbsp;cream&nbsp;from&nbsp;Bioderma&#39;s&nbsp;Pigmentbio&nbsp;range,&nb",
+     "categories": [
+      {
+       "id": 18,
+       "nameAr": "منتجات وقاية من الشمس",
+       "nameEn": "Sunscreen",
+       "image": "https://api.safsafah.com/storage/categories/sunscreen5.png",
+       "updated_at": "2026-12-06T04:08:33.000000Z"
+      },
+      {
+       "id": 19,
+       "nameAr": "واقي شمس للوجه",
+       "nameEn": "Face Sunscreen",
+       "image": "https://api.safsafah.com/storage/categories/face-sunscreen8.png",
+       "updated_at": "2026-12-06T04:08:44.000000Z"
+      }
+     ],
+     "brand": {
+      "id": 5,
+      "nameAr": "بيوديرما",
+      "nameEn": "Bioderma",
+      "logo": "https://api.safsafah.com/storage/brands/bioderma2.png",
+      "updated_at": "2026-12-15T14:14:09.000000Z"
+     },
+     "activeIngredients": [],
+     "productType": "skin",
+     "skinTypes": [],
+     "skinConcerns": [],
+     "hairTypes": [],
+     "hairConcerns": [],
+     "brandId": 5,
+     "price": 1605,
+     "originalPrice": 1605,
+     "discount": null,
+     "discountPercentage": null,
+     "finalPrice": 1605,
+     "image": "https://api.safsafah.com/storage/products/733/628571c4-b70b-4b15-9f6e-18a1659164",
+     "images": [
+      "https://api.safsafah.com/storage/products/733/628571c4-b70b-4b15-9f6e-18a1659164"
+     ],
+     "video_url": null,
+     "sku": "BIOD0011",
+     "gtin": null,
+     "inStock": true,
+     "rating": 0,
+     "isInWishlist": false,
+     "isRecommended": false,
+     "ratingCount": 0,
+     "updated_at": "2026-12-22T12:44:37.000000Z"
+    },
+    {
+     "id": 748,
+     "nameAr": "بيوديرما فوتوديرم إكس ديفنس ألترا فلويد واقٍ من الشمس SPF 50+ درجة 02",
+     "nameEn": "Bioderma Photoderm XDefense Ultra Fluid SPF50+ Shade 02",
+     "slugAr": "بيوديرما-فوتوديرم-إكس-ديفنس-ألترا-فلويد-واق-من-الشمس-spf-50-درجة-02",
+     "slugEn": "bioderma-photoderm-xdefense-ultra-fluid-spf50-shade-02",
+     "descriptionAr": "<p>واقٍ&nbsp;شمسي&nbsp;سائل&nbsp;خفيف&nbsp;من&nbsp;بيوديرما،&nbsp;من&nbsp;سلسلة&",
+     "descriptionEn": "<p>Lightweight&nbsp;sun&nbsp;fluid&nbsp;from&nbsp;Bioderma&#39;s&nbsp;Photoderm&",
+     "categories": [
+      {
+       "id": 18,
+       "nameAr": "منتجات وقاية من الشمس",
+       "nameEn": "Sunscreen",
+       "image": "https://api.safsafah.com/storage/categories/sunscreen5.png",
+       "updated_at": "2026-12-06T04:08:33.000000Z"
+      },
+      {
+       "id": 19,
+       "nameAr": "واقي شمس للوجه",
+       "nameEn": "Face Sunscreen",
+       "image": "https://api.safsafah.com/storage/categories/face-sunscreen8.png",
+       "updated_at": "2026-12-06T04:08:44.000000Z"
+      }
+     ],
+     "brand": {
+      "id": 5,
+      "nameAr": "بيوديرما",
+      "nameEn": "Bioderma",
+      "logo": "https://api.safsafah.com/storage/brands/bioderma2.png",
+      "updated_at": "2026-12-15T14:14:09.000000Z"
+     },
+     "activeIngredients": [],
+     "productType": "skin",
+     "skinTypes": [],
+     "skinConcerns": [],
+     "hairTypes": [],
+     "hairConcerns": [],
+     "brandId": 5,
+     "price": 1104,
+     "originalPrice": 1104,
+     "discount": null,
+     "discountPercentage": null,
+     "finalPrice": 1104,
+     "image": "https://api.safsafah.com/storage/products/748/0b463686-92fc-4b47-bbcb-e20fdb9681",
+     "images": [
+      "https://api.safsafah.com/storage/products/748/0b463686-92fc-4b47-bbcb-e20fdb9681"
+     ],
+     "video_url": null,
+     "sku": "BIOD0026",
+     "gtin": null,
+     "inStock": true,
+     "rating": 0,
+     "isInWishlist": false,
+     "isRecommended": false,
+     "ratingCount": 0,
+     "updated_at": "2026-12-22T12:44:28.000000Z"
+    }
+   ]
+  }
+ ]
+}

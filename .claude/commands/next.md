@@ -1,0 +1,1 @@
+Do the first unticked phase in docs/PLAN.md following CLAUDE.md, without presenting a plan. Finish with scripts/check.sh and scripts/ci.sh, compare the screenshots with the Kotlin layout, fix, tick the phase, push, stop.

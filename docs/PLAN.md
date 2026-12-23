@@ -1,0 +1,54 @@
+# Plan
+Paths are under K (see CLAUDE.md); `test/` is `K/../../../../test/java/com/example/`.
+Left out of v1: Google sign-in and gift wheel.
+
+- [ ] 1. Core models + API (skip gift wheel, Google, collaborator)
+  - core/network/{ApiClient,ApiEnvelopes,ApiErrors,AuthInterceptor}.kt
+  - feature/product/data/remote/{ProductApi,ProductDto,CatalogDto,WishlistApi}.kt
+  - feature/product/domain/model/{Product,Catalog,HomeSection,ProductQuery}.kt
+  - feature/cart/data/remote/{OrderApi,OrderDto,CartDto}.kt
+  - feature/cart/domain/model/{CartItem,CheckoutInfo,Order,Points}.kt
+  - feature/auth/data/remote/{AuthApi,AuthDto}.kt
+  - feature/beautyprofile/data/remote/{BeautyProfileApi,BeautyProfileDto}.kt
+  - feature/routine/data/{RoutineApi,RoutineDto}.kt, feature/routine/domain/Routine.kt
+- [ ] 2. Cart, session, favorites, prices, links logic + port the Android unit tests
+  - core/{Money,ShareLinks,ChatLinks,Site}.kt, core/session/SessionManager.kt
+  - feature/cart/data/local/{CartDao,CartItemEntity}.kt
+  - feature/cart/data/repository/{CartRepositoryImpl,OrderRepositoryImpl}.kt
+  - feature/cart/domain/repository/{CartRepository,OrderRepository}.kt
+  - feature/cart/domain/usecase/{CartUseCases,OrderUseCases}.kt
+  - feature/product/data/local/{FavoriteDao,FavoriteEntity}.kt
+  - test/{RoutineTest,OrderRepositoryTest,QuizDraftTest,ChatAndShareLinksTest,ApiContractTest,CollaboratorFormTest,PointsInfoTest}.kt (and the code they test)
+- [ ] 3. Tabs, header, toast, product card
+  - MainActivity.kt
+  - ui/{MainScreen,AppChrome,Localized}.kt, ui/theme/{Theme,Type}.kt
+  - ui/components/{ProductCard,CartControls,TopToast,LanguageSwitch}.kt
+- [ ] 4. Home
+  - ui/home/HomeScreen.kt, ui/components/TrustSignals.kt
+  - feature/product/data/repository/ProductRepositoryImpl.kt
+- [ ] 5. Catalog, search, filters, favorites
+  - feature/product/presentation/{CatalogScreen,FilterSheet,ProductViewModel,ProductScreens}.kt
+  - feature/product/domain/repository/ProductRepository.kt
+  - feature/product/domain/usecase/GetProductsUseCase.kt
+- [ ] 6. Product details + media
+  - feature/product/presentation/{ProductScreens,ProductMediaGallery,ProductViewModel}.kt
+  - feature/product/domain/usecase/GetProductDetailsUseCase.kt
+- [ ] 7. Cart + checkout (guest and signed-in, promo, points, cash on delivery)
+  - feature/cart/presentation/{CartScreens,CartViewModel}.kt
+- [ ] 8. Account + email/mobile sign-in, delete account (needs a new Laravel endpoint)
+  - ui/AccountScreen.kt
+  - feature/auth/presentation/{AuthSheet,AuthViewModel}.kt
+  - feature/auth/data/repository/AuthRepositoryImpl.kt
+  - feature/auth/domain/repository/AuthRepository.kt, feature/auth/domain/usecase/AuthUseCases.kt
+- [ ] 9. Skin quiz
+  - feature/quiz/{QuizScreen,QuizViewModel,QuizDraftStore}.kt
+  - feature/beautyprofile/data/local/{BeautyProfileDao,BeautyProfileEntity}.kt
+- [ ] 10. Routines
+  - feature/routine/presentation/{RoutineScreens,RoutineViewModel}.kt
+  - feature/routine/data/RoutineRepository.kt
+- [ ] 11. Chat, share, collaborator
+  - ui/components/{ChatWidget,ShareSheet}.kt
+  - feature/collaborator/{CollaboratorApi,CollaboratorScreen,CollaboratorViewModel}.kt
+- [ ] 12. Release: Firebase, privacy manifest, TestFlight (needs a paid Apple account)
+  - SafsafahApplication.kt, core/Analytics.kt
+  - core/push/{DeviceApi,PushLinks,PushNotifications,PushRegistrar,SafsafahMessagingService}.kt

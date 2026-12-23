@@ -1,0 +1,301 @@
+{
+ "data": {
+  "id": 3,
+  "nameEn": "Calm Acne Oily Sensitive Routine",
+  "nameAr": "روتين الهدنة مع الحبوب",
+  "slugEn": "calm-acne-oily-sensitive",
+  "slugAr": "روتين-الهدنة-مع-الحبوب",
+  "target": "skin",
+  "heroIntroEn": null,
+  "heroIntroAr": "بيهدّي الحبوب الملتهبة والاحمرار من غير ما يحرق بشرتك الحساسة\n\nروتين بسيط مبني ع",
+  "expectedResultsEn": null,
+  "expectedResultsAr": "الاحمرار يهدى من أول أسبوع، والحبوب الجديدة تقل بعد 3–4 أسابيع، وآثارها تبدأ تفت",
+  "stepsCount": 5,
+  "totalPrice": 3971,
+  "previewImages": [
+   "https://api.safsafah.com/storage/products/dr-elvish-cica-calming-cleanser-200ml.",
+   "https://api.safsafah.com/storage/products/677/7707a49d-48ae-4e4c-8c3c-dd36296f9c"
+  ],
+  "skinTypes": [
+   {
+    "id": 2,
+    "nameEn": "Oily Skin",
+    "nameAr": "بشرة دهنية",
+    "target": "skin"
+   },
+   {
+    "id": 5,
+    "nameEn": "Sensitive Skin",
+    "nameAr": "بشرة حساسة",
+    "target": "skin"
+   }
+  ],
+  "skinConcerns": [
+   {
+    "id": 1,
+    "nameEn": "Acne & Breakouts",
+    "nameAr": "حب الشباب",
+    "target": "skin"
+   },
+   {
+    "id": 7,
+    "nameEn": "Redness & Irritated Skin",
+    "nameAr": "الاحمرار والبشرة المتهيجة",
+    "target": "skin"
+   }
+  ],
+  "isIndexable": true,
+  "updatedAt": "2026-12-20T07:42:48.000000Z",
+  "seoTitleEn": null,
+  "seoTitleAr": "روتين الهدنة مع الحبوب | روتين حب الشباب + احمرار للبشرة دهنية حساسة | صفصافة",
+  "metaDescriptionEn": null,
+  "metaDescriptionAr": "بيهدّي الحبوب الملتهبة من غير ما يحرق بشرتك الحساسة. روتين صبح وليل كامل بمنتجات",
+  "dosEn": [],
+  "dosAr": [
+   "ابدئي الأزيليك يوم ويوم أول أسبوعين.",
+   "ما تعصريش الحبوب، استخدمي اللاصقات بدالها."
+  ],
+  "dontsEn": [],
+  "dontsAr": [
+   "لو حسيتي بلسعة قوية أو تقشير شديد وقفي الأزيليك أسبوع ورجعيله تدريجيًا.",
+   "الحبوب الكيسية العميقة محتاجة دكتور جلدية."
+  ],
+  "faqsEn": [],
+  "faqsAr": [],
+  "steps": [
+   {
+    "position": 1,
+    "stepLabelEn": null,
+    "stepLabelAr": "غسول",
+    "period": "both",
+    "frequency": "daily",
+    "timesPerWeek": null,
+    "amountEn": null,
+    "amountAr": null,
+    "instructionsEn": null,
+    "instructionsAr": "كمية صغيرة على وش مبلول، دلّكي 30–60 ثانية بأطراف صوابعك واشطفي بمية فاترة. صبح ",
+    "waitMinutes": null,
+    "warningEn": null,
+    "warningAr": null,
+    "isOptional": false,
+    "product": {
+     "id": 341,
+     "nameAr": "دكتور إلڤيش سيكا غسول مهدئ لتنظيف البشرة وتقليل الدهون الزائدة 200 مل",
+     "nameEn": "Dr Elvish Cica Calming Cleanser 200ml",
+     "slugAr": "دكتور-إلڤيش-سيكا-غسول-مهدئ-لتنظيف-البشرة-وتقليل-الدهون-الزائدة-200-مل",
+     "slugEn": "dr-elvish-cica-calming-cleanser-200ml",
+     "descriptionAr": "<p>غسول&nbsp;كوري&nbsp;مهدئ&nbsp;للبشرة&nbsp;يحتوي&nbsp;على&nbsp;مستخلص&nbsp;الس",
+     "descriptionEn": "<p>A&nbsp;Korean&nbsp;Cica&nbsp;calming&nbsp;cleanser&nbsp;suitable&nbsp;for&nbs",
+     "categories": [
+      {
+       "id": 1,
+       "nameAr": "مستحضرات العناية بالبشرة",
+       "nameEn": "Skin Care",
+       "image": "https://api.safsafah.com/storage/categories/skin-care1.png",
+       "updated_at": "2026-12-06T04:06:40.000000Z"
+      },
+      {
+       "id": 2,
+       "nameAr": "منظفات الوجه",
+       "nameEn": "Facial Cleansers",
+       "image": "https://api.safsafah.com/storage/categories/facial-cleansers7.png",
+       "updated_at": "2026-12-06T04:07:11.000000Z"
+      }
+     ],
+     "brand": {
+      "id": 86,
+      "nameAr": "دكتور إلڤيش",
+      "nameEn": "Dr. Elvish",
+      "logo": "https://api.safsafah.com/storage/brands/dr-elvish5.png",
+      "updated_at": "2026-12-18T05:30:27.000000Z"
+     },
+     "activeIngredients": [
+      {
+       "id": 16,
+       "nameAr": "السنتيلا أسياتيكا (السيكا)",
+       "nameEn": "Centella Asiatica (Cica)",
+       "slugAr": "سنتيلا-أسياتيكا",
+       "slugEn": "centella-asiatica",
+       "productsCount": 105,
+       "isIndexable": true,
+       "updated_at": "2026-12-06T13:31:00.000000Z"
+      }
+     ],
+     "productType": "skin",
+     "skinTypes": [
+      {
+       "id": 6,
+       "nameAr": "جميع أنواع البشرة",
+       "nameEn": "all skin types",
+       "target": "skin"
+      }
+     ],
+     "skinConcerns": [
+      {
+       "id": 12,
+       "nameAr": "بشرة زيتيه",
+       "nameEn": "oily skin",
+       "target": "skin",
+       "slugAr": "بشرة-زيتيه",
+       "slugEn": "oily-skin",
+       "productsCount": 61,
+       "isIndexable": false,
+       "updated_at": "2026-04-19T22:12:47.000000Z"
+      }
+     ],
+     "hairTypes": [],
+     "hairConcerns": [],
+     "brandId": 86,
+     "price": 299,
+     "originalPrice": 299,
+     "discount": null,
+     "discountPercentage": null,
+     "finalPrice": 299,
+     "image": "https://api.safsafah.com/storage/products/dr-elvish-cica-calming-cleanser-200ml.",
+     "images": [
+      "https://api.safsafah.com/storage/products/dr-elvish-cica-calming-cleanser-200ml."
+     ],
+     "video_url": null,
+     "sku": "DRLV0002",
+     "gtin": null,
+     "inStock": true,
+     "rating": 0,
+     "isInWishlist": false,
+     "isRecommended": false,
+     "ratingCount": 0,
+     "updated_at": "2026-11-30T22:43:42.000000Z"
+    }
+   },
+   {
+    "position": 2,
+    "stepLabelEn": null,
+    "stepLabelAr": "علاج فعّال (أزيليك أسيد)",
+    "period": "pm",
+    "frequency": "daily",
+    "timesPerWeek": null,
+    "amountEn": null,
+    "amountAr": null,
+    "instructionsEn": null,
+    "instructionsAr": "على بشرة ناشفة تمامًا، حطي 3–4 نقط على الوش كله وابعدي عن حوالين العين. ابدئي يو",
+    "waitMinutes": null,
+    "warningEn": null,
+    "warningAr": "لو حسيتي بلسعة قوية أو احمرار مستمر أو تقشير شديد، وقفيه أسبوع وارجعي له بشكل أخ",
+    "isOptional": false,
+    "product": {
+     "id": 677,
+     "nameAr": "سكين 1004 مدغشقر سنتيلا أزيليك أسيد 10 أمبول للحبوب وآثارها 30 مل",
+     "nameEn": "SKIN1004 Madagascar Centella Azelaic Acid 10 Ampoule for Blemishes & Post-Blemis",
+     "slugAr": "سكين-1004-مدغشقر-سنتيلا-أزيليك-أسيد-10-أمبول-للحبوب-وآثارها-30-مل",
+     "slugEn": "skin1004-madagascar-centella-azelaic-acid-10-ampoule-for-blemishes-post-blemish-",
+     "descriptionAr": "<p>أمبول&nbsp;كوري&nbsp;مركّز&nbsp;بتركيبة&nbsp;أزيليك&nbsp;أسيد&nbsp;ثلاثية&nbs",
+     "descriptionEn": "<p>A&nbsp;concentrated&nbsp;Korean&nbsp;ampoule&nbsp;built&nbsp;on&nbsp;a&nbsp;t",
+     "categories": [
+      {
+       "id": 1,
+       "nameAr": "مستحضرات العناية بالبشرة",
+       "nameEn": "Skin Care",
+       "image": "https://api.safsafah.com/storage/categories/skin-care1.png",
+       "updated_at": "2026-12-06T04:06:40.000000Z"
+      },
+      {
+       "id": 8,
+       "nameAr": "مكافحة حب الشباب",
+       "nameEn": "Anti-Acne",
+       "image": "https://api.safsafah.com/storage/categories/anti-acne9.png",
+       "updated_at": "2026-12-06T04:08:21.000000Z"
+      }
+     ],
+     "brand": {
+      "id": 11,
+      "nameAr": "سكين1004",
+      "nameEn": "Skin1004",
+      "logo": "https://api.safsafah.com/storage/brands/skin1004.png",
+      "updated_at": "2026-11-29T10:49:44.000000Z"
+     },
+     "activeIngredients": [
+      {
+       "id": 1,
+       "nameAr": "حمض الهيالورونيك",
+       "nameEn": "Hyaluronic Acid",
+       "slugAr": "حمض-الهيالورونيك",
+       "slugEn": "hyaluronic-acid",
+       "productsCount": 149,
+       "isIndexable": true,
+       "updated_at": "2026-12-06T13:26:15.000000Z"
+      },
+      {
+       "id": 12,
+       "nameAr": "البانثينول",
+       "nameEn": "Panthenol",
+       "slugAr": "بانثينول",
+       "slugEn": "panthenol",
+       "productsCount": 93,
+       "isIndexable": true,
+       "updated_at": "2026-12-06T13:30:41.000000Z"
+      }
+     ],
+     "productType": "skin",
+     "skinTypes": [
+      {
+       "id": 2,
+       "nameAr": "بشرة دهنية",
+       "nameEn": "Oily Skin",
+       "target": "skin"
+      },
+      {
+       "id": 3,
+       "nameAr": "بشرة مختلطة",
+       "nameEn": "Combination Skin",
+       "target": "skin"
+      }
+     ],
+     "skinConcerns": [
+      {
+       "id": 1,
+       "nameAr": "حب الشباب",
+       "nameEn": "Acne & Breakouts",
+       "target": "skin",
+       "slugAr": "حب-الشباب",
+       "slugEn": "acne",
+       "productsCount": 42,
+       "isIndexable": true,
+       "updated_at": "2026-12-06T13:46:45.000000Z"
+      },
+      {
+       "id": 5,
+       "nameAr": "المسام الواسعة",
+       "nameEn": "Large Pores",
+       "target": "skin",
+       "slugAr": "المسام-الواسعة",
+       "slugEn": "large-pores",
+       "productsCount": 114,
+       "isIndexable": true,
+       "updated_at": "2026-12-06T13:47:38.000000Z"
+      }
+     ],
+     "hairTypes": [],
+     "hairConcerns": [],
+     "brandId": 11,
+     "price": 1157,
+     "originalPrice": 1157,
+     "discount": null,
+     "discountPercentage": null,
+     "finalPrice": 1157,
+     "image": "https://api.safsafah.com/storage/products/677/7707a49d-48ae-4e4c-8c3c-dd36296f9c",
+     "images": [
+      "https://api.safsafah.com/storage/products/677/7707a49d-48ae-4e4c-8c3c-dd36296f9c"
+     ],
+     "video_url": null,
+     "sku": "SKIN0030",
+     "gtin": "8809913834670",
+     "inStock": true,
+     "rating": 0,
+     "isInWishlist": false,
+     "isRecommended": false,
+     "ratingCount": 0,
+     "updated_at": "2026-12-07T07:10:09.000000Z"
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,45 @@
+name: iOS
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate
+        run: |
+          mkdir -p out && touch out/errors.txt
+          brew install xcodegen
+          xcodegen generate || { echo "error: xcodegen failed" >> out/errors.txt; exit 1; }
+      - name: Build
+        run: |
+          status=0
+          xcodebuild -project Safsafah.xcodeproj -scheme Safsafah -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO build > build.log 2>&1 || status=$?
+          grep "error:" build.log | sort -u >> out/errors.txt || true
+          if [ $status != 0 ] && [ ! -s out/errors.txt ]; then echo "error: build failed: $(tail -n 3 build.log)" >> out/errors.txt; fi
+          exit $status
+      - name: Screenshots
+        run: |
+          fail() { echo "error: $1" >> out/errors.txt; exit 1; }
+          udid=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; print(next(d["udid"] for r,l in json.load(sys.stdin)["devices"].items() if "iOS" in r for d in l if d["name"].startswith("iPhone")))') || fail "no iPhone simulator"
+          xcrun simctl bootstatus "$udid" -b || fail "boot failed"
+          xcrun simctl install "$udid" build/Build/Products/Debug-iphonesimulator/Safsafah.app || fail "install failed"
+          xcrun simctl launch "$udid" com.safsafah.ios || fail "launch failed"
+          sleep 20
+          while read -r screen lang; do
+            [ -n "$screen" ] || continue
+            xcrun simctl launch --terminate-running-process "$udid" com.safsafah.ios -screen "$screen" -lang "$lang" || fail "launch $screen $lang failed"
+            sleep 6
+            xcrun simctl spawn "$udid" launchctl list | grep -q com.safsafah.ios || fail "app crashed on $screen $lang"
+            xcrun simctl io "$udid" screenshot "out/$screen-$lang.png" || fail "screenshot $screen $lang failed"
+            sips --resampleHeight 1000 "out/$screen-$lang.png" > /dev/null
+          done < ci/screens.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: out
+          path: out/

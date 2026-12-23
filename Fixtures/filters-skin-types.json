@@ -1,0 +1,20 @@
+{
+ "data": [
+  {
+   "id": 1,
+   "name_ar": "بشرة جافة",
+   "name_en": "Dry Skin",
+   "target": "skin",
+   "created_at": null,
+   "updated_at": null
+  },
+  {
+   "id": 2,
+   "name_ar": "بشرة دهنية",
+   "name_en": "Oily Skin",
+   "target": "skin",
+   "created_at": null,
+   "updated_at": null
+  }
+ ]
+}

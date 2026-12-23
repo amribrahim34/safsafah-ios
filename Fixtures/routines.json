@@ -1,0 +1,100 @@
+{
+ "data": [
+  {
+   "id": 3,
+   "nameEn": "Calm Acne Oily Sensitive Routine",
+   "nameAr": "روتين الهدنة مع الحبوب",
+   "slugEn": "calm-acne-oily-sensitive",
+   "slugAr": "روتين-الهدنة-مع-الحبوب",
+   "target": "skin",
+   "heroIntroEn": null,
+   "heroIntroAr": "بيهدّي الحبوب الملتهبة والاحمرار من غير ما يحرق بشرتك الحساسة\n\nروتين بسيط مبني ع",
+   "expectedResultsEn": null,
+   "expectedResultsAr": "الاحمرار يهدى من أول أسبوع، والحبوب الجديدة تقل بعد 3–4 أسابيع، وآثارها تبدأ تفت",
+   "stepsCount": 5,
+   "totalPrice": 3971,
+   "previewImages": [
+    "https://api.safsafah.com/storage/products/dr-elvish-cica-calming-cleanser-200ml.",
+    "https://api.safsafah.com/storage/products/677/7707a49d-48ae-4e4c-8c3c-dd36296f9c"
+   ],
+   "skinTypes": [
+    {
+     "id": 2,
+     "nameEn": "Oily Skin",
+     "nameAr": "بشرة دهنية",
+     "target": "skin"
+    },
+    {
+     "id": 5,
+     "nameEn": "Sensitive Skin",
+     "nameAr": "بشرة حساسة",
+     "target": "skin"
+    }
+   ],
+   "skinConcerns": [
+    {
+     "id": 1,
+     "nameEn": "Acne & Breakouts",
+     "nameAr": "حب الشباب",
+     "target": "skin"
+    },
+    {
+     "id": 7,
+     "nameEn": "Redness & Irritated Skin",
+     "nameAr": "الاحمرار والبشرة المتهيجة",
+     "target": "skin"
+    }
+   ],
+   "isIndexable": true,
+   "updatedAt": "2026-12-20T07:42:48.000000Z"
+  },
+  {
+   "id": 2,
+   "nameEn": "Cerave Oily Routine",
+   "nameAr": "روتين سيرافي الصيدلي للبشرة الدهنية",
+   "slugEn": "cerave-oily-routine",
+   "slugAr": "روتين-سيرافي-الصيدلي-للبشرة-الدهنية",
+   "target": "skin",
+   "heroIntroEn": null,
+   "heroIntroAr": "روتين الصيدلية المضمون: بشرة مطفية ومسام أنضف من غير تعقيد\n\nسيرافي من أكتر البرا",
+   "expectedResultsEn": null,
+   "expectedResultsAr": "اللمعة تقل خلال أسبوعين، والمسام تبان أصغر والرؤوس السوداء تقل بعد 4–6 أسابيع.",
+   "stepsCount": 4,
+   "totalPrice": 2336,
+   "previewImages": [
+    "https://api.safsafah.com/storage/products/758/7647f02a-42c7-483a-9f0e-723606203b",
+    "https://api.safsafah.com/storage/products/salicylic-acid-2-solution-30ml3.jpg"
+   ],
+   "skinTypes": [
+    {
+     "id": 2,
+     "nameEn": "Oily Skin",
+     "nameAr": "بشرة دهنية",
+     "target": "skin"
+    },
+    {
+     "id": 3,
+     "nameEn": "Combination Skin",
+     "nameAr": "بشرة مختلطة",
+     "target": "skin"
+    }
+   ],
+   "skinConcerns": [
+    {
+     "id": 5,
+     "nameEn": "Large Pores",
+     "nameAr": "المسام الواسعة",
+     "target": "skin"
+    },
+    {
+     "id": 12,
+     "nameEn": "oily skin",
+     "nameAr": "بشرة زيتيه",
+     "target": "skin"
+    }
+   ],
+   "isIndexable": true,
+   "updatedAt": "2026-12-20T07:44:21.000000Z"
+  }
+ ]
+}

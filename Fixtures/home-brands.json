@@ -1,0 +1,18 @@
+{
+ "data": [
+  {
+   "id": 35,
+   "nameAr": "باليا",
+   "nameEn": "Balea",
+   "logo": "https://api.safsafah.com/storage/brands/balea2.png",
+   "updated_at": "2026-12-22T21:51:42.000000Z"
+  },
+  {
+   "id": 11,
+   "nameAr": "سكين1004",
+   "nameEn": "Skin1004",
+   "logo": "https://api.safsafah.com/storage/brands/skin1004.png",
+   "updated_at": "2026-11-29T10:49:44.000000Z"
+  }
+ ]
+}

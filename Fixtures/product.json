@@ -1,0 +1,118 @@
+{
+ "data": {
+  "id": 646,
+  "nameAr": "ميديكيوب سيروم فروة الرأس بإكليل الجبل و PDRN 20 مل",
+  "nameEn": "MEDICUBE Rosemary PDRN Scalp Serum 20ml",
+  "slugAr": "ميديكوب-سيروم-فروة-الرأس-بإكليل-الجبل-و-pdrn-20-مل",
+  "slugEn": "medicube-rosemary-pdrn-scalp-serum-20ml",
+  "descriptionAr": "<p><strong>ميديكوب&nbsp;Rosemary&nbsp;PDRN&nbsp;Scalp&nbsp;Serum&nbsp;–&nbsp;سير",
+  "descriptionEn": "<p><strong>MEDICUBE&nbsp;Rosemary&nbsp;PDRN&nbsp;Scalp&nbsp;Serum&nbsp;–&nbsp;Sc",
+  "categories": [
+   {
+    "id": 9,
+    "nameAr": "العناية بالشعر",
+    "nameEn": "Hair Care",
+    "image": "https://api.safsafah.com/storage/categories/hair-care2.png",
+    "updated_at": "2026-12-06T04:10:26.000000Z"
+   },
+   {
+    "id": 34,
+    "nameAr": "زيوت وسيروم الشعر",
+    "nameEn": "Hair Oils & Serums",
+    "image": "https://api.safsafah.com/storage/categories/hair-oils-serums1.png",
+    "updated_at": "2026-12-06T04:11:09.000000Z"
+   }
+  ],
+  "brand": {
+   "id": 14,
+   "nameAr": "ميديكيوب",
+   "nameEn": "Medicube",
+   "logo": "https://api.safsafah.com/storage/brands/medicube.png",
+   "updated_at": "2026-11-29T10:50:26.000000Z"
+  },
+  "activeIngredients": [
+   {
+    "id": 4,
+    "nameAr": "النياسيناميد",
+    "nameEn": "Niacinamide",
+    "slugAr": "نياسيناميد",
+    "slugEn": "niacinamide",
+    "productsCount": 169,
+    "isIndexable": true,
+    "updated_at": "2026-12-06T13:36:08.000000Z"
+   },
+   {
+    "id": 11,
+    "nameAr": "الكافيين",
+    "nameEn": "Caffeine",
+    "slugAr": "الكافيين",
+    "slugEn": "caffeine",
+    "productsCount": 15,
+    "isIndexable": false,
+    "updated_at": "2026-12-06T05:16:00.000000Z"
+   }
+  ],
+  "productType": "skin",
+  "skinTypes": [],
+  "skinConcerns": [],
+  "hairTypes": [
+   {
+    "id": 7,
+    "nameAr": "جميع انواع الشعر",
+    "nameEn": "All hair types",
+    "target": "hair"
+   }
+  ],
+  "hairConcerns": [
+   {
+    "id": 25,
+    "nameAr": "تساقط الشعر والشعر الضعيف",
+    "nameEn": "Hair Loss & Weak Hair",
+    "target": "hair",
+    "slugAr": "تساقط-الشعر",
+    "slugEn": "hair-loss",
+    "productsCount": 15,
+    "isIndexable": true,
+    "updated_at": "2026-12-12T21:59:38.000000Z"
+   },
+   {
+    "id": 44,
+    "nameAr": "تهدئة فروة الرأس",
+    "nameEn": "Scalp Soothing",
+    "target": "hair",
+    "slugAr": "تهدئة-فروة-الرأس",
+    "slugEn": "scalp-soothing",
+    "productsCount": 4,
+    "isIndexable": false,
+    "updated_at": "2026-12-12T22:00:01.000000Z"
+   }
+  ],
+  "brandId": 14,
+  "price": 1040,
+  "originalPrice": 1040,
+  "discount": null,
+  "discountPercentage": null,
+  "finalPrice": 1040,
+  "image": "https://api.safsafah.com/storage/products/medicube-rosemary-pdrn-scalp-serum-20m",
+  "images": [
+   "https://api.safsafah.com/storage/products/medicube-rosemary-pdrn-scalp-serum-20m"
+  ],
+  "video_url": null,
+  "media": [
+   {
+    "type": "image",
+    "url": "https://api.safsafah.com/storage/products/medicube-rosemary-pdrn-scalp-serum-20m",
+    "thumbnail": null,
+    "alt": null
+   }
+  ],
+  "sku": "MDCB0029",
+  "gtin": "8800289461972",
+  "inStock": true,
+  "rating": 0,
+  "isInWishlist": false,
+  "isRecommended": false,
+  "ratingCount": 0,
+  "updated_at": "2026-12-22T14:36:30.000000Z"
+ }
+}
