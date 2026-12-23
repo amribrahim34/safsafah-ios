@@ -43,13 +43,13 @@ struct CatalogScreen: View {
             HStack(spacing: 10) {
                 Image(systemName: "magnifyingglass").foregroundStyle(Color.brandPrimary)
                 TextField(L("ابحث عن منتج أو ماركة", "Search products or brands"),
-                          text: Binding(get: { model.search }, set: { model.search($0) }))
+                          text: Binding(get: { model.search }, set: { model.setSearch($0) }))
                     .font(.cairo(14))
                     .focused($searching)
                     .submitLabel(.search)
                 if !model.search.isEmpty {
                     Button {
-                        model.search("")
+                        model.setSearch("")
                         searching = false
                     } label: {
                         Image(systemName: "xmark").foregroundStyle(Color.textSecondary)

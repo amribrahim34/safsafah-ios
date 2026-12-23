@@ -51,7 +51,7 @@ final class CatalogModel {
         load()
     }
 
-    func search(_ text: String) {
+    func setSearch(_ text: String) {
         guard text != search else { return }
         search = text
         load(debounce: true)
@@ -76,7 +76,7 @@ final class CatalogModel {
         task = Task { @MainActor in
             if debounce { try? await Task.sleep(for: .milliseconds(350)) }
             if Task.isCancelled { return }
-            let query = query(page: 1)
+            let query = makeQuery(page: 1)
             do {
                 let result = try await repository.products(query)
                 if Task.isCancelled { return }
@@ -100,7 +100,7 @@ final class CatalogModel {
         isLoadingMore = true
         task = Task { @MainActor in
             let next = page + 1
-            let query = query(page: next)
+            let query = makeQuery(page: next)
             let result = try? await repository.products(query)
             if Task.isCancelled { return }
             if let result {
@@ -113,7 +113,7 @@ final class CatalogModel {
         }
     }
 
-    private func query(page: Int) -> ProductQuery {
+    private func makeQuery(page: Int) -> ProductQuery {
         filters.toQuery(page: page, limit: Self.pageSize,
                         search: search.trimmingCharacters(in: .whitespacesAndNewlines))
     }
