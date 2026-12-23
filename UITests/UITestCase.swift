@@ -8,8 +8,9 @@ class UITestCase: XCTestCase {
         continueAfterFailure = false
     }
 
-    func launch(screen: String = "home", language: String = "en") {
-        app.launchArguments = ["-uitest", "YES", "-screen", screen, "-lang", language]
+    func launch(screen: String = "home", language: String = "en", onboarding: Bool = false) {
+        app.launchArguments = ["-uitest", "YES", "-screen", screen, "-lang", language,
+                               "-onboarding.seen", onboarding ? "NO" : "YES"]
         app.launch()
     }
 

@@ -32,7 +32,7 @@ jobs:
           sleep 20
           while read -r screen lang; do
             [ -n "$screen" ] || continue
-            xcrun simctl launch --terminate-running-process "$udid" com.safsafah.ios -screen "$screen" -lang "$lang" || fail "launch $screen $lang failed"
+            xcrun simctl launch --terminate-running-process "$udid" com.safsafah.ios -screen "$screen" -lang "$lang" -onboarding.seen "$([ "$screen" = onboarding ] && echo NO || echo YES)" || fail "launch $screen $lang failed"
             sleep 6
             xcrun simctl spawn "$udid" launchctl list | grep -q com.safsafah.ios || fail "app crashed on $screen $lang"
             xcrun simctl io "$udid" screenshot "out/$screen-$lang.png" || fail "screenshot $screen $lang failed"

@@ -7,7 +7,7 @@ Two parts, and dependencies only point from the first to the second.
 | Folder | What goes there |
 |---|---|
 | `Composition/` | `AppModel` builds every object once. `AppRouter` (navigation and sheets), `CartModel`, `FavoritesModel`. |
-| `DesignSystem/` | Colors, fonts, buttons, fields, chips, cards, banners. Change a look here, once. |
+| `DesignSystem/` | Colors, fonts, buttons, fields, chips, cards, banners, pager. Change a look here, once. |
 | `Features/<Name>/` | One screen per folder, split into small views, one job each. |
 
 Views take only what they use from the environment (`AppRouter`, `CartModel`, `FavoritesModel`, `ToastState`);

@@ -12,3 +12,4 @@
 - Phase 10: `app.routineSlug` shows a routine page (like productId); `Pill`, `MessageWithAction` are reusable; ShareLink there is temporary until phase 11.
 - Phase 11: `app.shareTarget` / `app.chatOpen` open the sheets; `app.settings` has the contact links. Gift wheel is not ported.
 - Refactor: structure and rules are in docs/ARCHITECTURE.md (router/cart/favorites split, DesignSystem, Core flows).
+- Onboarding (iOS only, not in Android): Features/Onboarding, shown until finished once.

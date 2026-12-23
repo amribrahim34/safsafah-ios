@@ -18,3 +18,5 @@ routines ar
 routines en
 collaborate ar
 collaborate en
+onboarding ar
+onboarding en

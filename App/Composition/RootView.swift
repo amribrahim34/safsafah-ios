@@ -7,9 +7,17 @@ struct RootView: View {
     @Environment(ToastState.self) private var toast
 
     var body: some View {
+        if router.showsOnboarding {
+            OnboardingScreen()
+        } else {
+            shop
+        }
+    }
+
+    private var shop: some View {
         // Checkout has its own back row and no bars.
         let showChrome = router.screen != .checkout && router.productId == nil
-        VStack(spacing: 0) {
+        return VStack(spacing: 0) {
             // A routine's page has its own back row, but keeps the bottom bar.
             if showChrome && router.routineSlug == nil {
                 TopBar()

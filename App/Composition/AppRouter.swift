@@ -12,6 +12,10 @@ enum Screen: String {
 @Observable
 final class AppRouter {
     private(set) var screen: Screen
+    /// The introduction is up until it is finished once.
+    private(set) var showsOnboarding: Bool
+    private let defaults: UserDefaults
+    private static let onboardingSeen = "onboarding.seen"
     /// The open product page; it covers every screen.
     var productId: String?
     /// The open routine page; a product page covers it, and back returns here.
@@ -27,6 +31,14 @@ final class AppRouter {
     /// `-screen <name>` picks the first screen (used by CI screenshots).
     init(defaults: UserDefaults = .standard) {
         screen = defaults.string(forKey: "screen").flatMap(Screen.init) ?? .home
+        showsOnboarding = !defaults.bool(forKey: Self.onboardingSeen)
+        self.defaults = defaults
+    }
+
+    func finishOnboarding(_ screen: Screen) {
+        defaults.set(true, forKey: Self.onboardingSeen)
+        showsOnboarding = false
+        navigate(screen)
     }
 
     /// Goes to a screen, closing whatever covers it.

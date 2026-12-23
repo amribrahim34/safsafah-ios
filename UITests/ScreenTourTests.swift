@@ -9,6 +9,7 @@ final class ScreenTourTests: UITestCase {
 
     private func tour(_ language: String) {
         self.language = language
+        onboarding()
         shopping()
         ordering()
         account()
@@ -19,6 +20,15 @@ final class ScreenTourTests: UITestCase {
     private func word(_ arabic: String, _ english: String) -> String { language == "ar" ? arabic : english }
     private func shot(_ name: String) { capture("\(name)-\(language)") }
     private func open(_ screen: String) { launch(screen: screen, language: language) }
+
+    private func onboarding() {
+        launch(language: language, onboarding: true)
+        for page in 1...4 {
+            see(button(page < 4 ? word("التالي", "Next") : word("ابدئي اختبار البشرة", "Take the skin quiz")))
+            shot("00-onboarding-\(page)")
+            if page < 4 { tap(button(word("التالي", "Next"))) }
+        }
+    }
 
     private func shopping() {
         open("home")
