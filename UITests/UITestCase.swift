@@ -39,11 +39,18 @@ class UITestCase: XCTestCase {
         XCTAssertTrue(element.waitForExistence(timeout: 10), "missing \(element)", file: file, line: line)
     }
 
-    /// Waits for the element, scrolls until it can be touched, then taps it.
+    /// Waits for the element, scrolls it into view, then touches it where a finger would.
     func tap(_ element: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
         see(element, file: file, line: line)
-        for _ in 0..<5 where !element.isHittable { app.swipeUp() }
-        element.tap()
+        for _ in 0..<5 where !element.isHittable && element.frame.midY > app.frame.height * 0.8 {
+            app.swipeUp()
+        }
+        // XCTest sometimes calls a visible button unhittable; its own tap then fails.
+        if element.isHittable {
+            element.tap()
+        } else {
+            element.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        }
     }
 
     /// The system may offer to remember what was just typed, over the app.
@@ -58,6 +65,9 @@ class UITestCase: XCTestCase {
     func type(_ value: String, into label: String, file: StaticString = #filePath, line: UInt = #line) {
         let single = app.textFields[label].firstMatch
         let field = single.waitForExistence(timeout: 2) ? single : app.textViews[label].firstMatch
+        see(field, file: file, line: line)
+        // Clear of any bar along the bottom, which would take the touch instead.
+        for _ in 0..<5 where field.frame.maxY > app.frame.height * 0.7 { app.swipeUp(velocity: .slow) }
         tap(field, file: file, line: line)
         field.typeText(value)
     }

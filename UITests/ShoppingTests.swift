@@ -22,9 +22,17 @@ final class ShoppingTests: UITestCase {
 
     func testFavoriteAppearsInFavorites() {
         launch()
-        tap(button("Favorite"))
-        tap(button("Favorites"))
+        tap(app.buttons["card.favorite"].firstMatch)
+        tap(app.buttons["header.favorites"])
         see(text("Test Cleanser"))
+    }
+
+    func testHeaderSlidesAwayOnScroll() {
+        launch()
+        let header = app.buttons["header.favorites"]
+        see(header)
+        app.swipeUp()
+        XCTAssertLessThan(header.frame.minY, 0)
     }
 
     func testGuestOrder() {

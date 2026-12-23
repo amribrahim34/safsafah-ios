@@ -41,6 +41,7 @@ struct TopBar: View {
                     .frame(width: 48, height: 48)
             }
             .accessibilityLabel(L("المفضلة", "Favorites"))
+            .accessibilityIdentifier("header.favorites")
             .padding(.trailing, 4)
         }
         .frame(height: Self.height)
@@ -101,11 +102,6 @@ extension View {
     }
 }
 
-private struct ScrollTopKey: PreferenceKey {
-    static let defaultValue: CGFloat = 0
-    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) { value = nextValue() }
-}
-
 /// A vertical page under the header: the header slides away going down and returns on the way up.
 struct ChromeScrollView<Content: View>: View {
     @Environment(AppRouter.self) private var router
@@ -116,17 +112,19 @@ struct ChromeScrollView<Content: View>: View {
 
     var body: some View {
         ScrollView {
+            // Watched with onChange: a preference is not delivered while scrolling on iOS 18.
             content.background(GeometryReader { geometry in
-                Color.clear.preference(key: ScrollTopKey.self, value: geometry.frame(in: .named("page")).minY)
+                Color.clear.onChange(of: geometry.frame(in: .named("page")).minY) { _, top in scrolled(to: top) }
             })
         }
         .coordinateSpace(name: "page")
-        .onPreferenceChange(ScrollTopKey.self) { top in
-            // Bouncing past the top does not count as scrolling.
-            let clamped = min(top, 0)
-            let offset = min(max(router.headerOffset + clamped - lastTop, -TopBar.height), 0)
-            lastTop = clamped
-            if offset != router.headerOffset { router.headerOffset = offset }
-        }
+    }
+
+    private func scrolled(to top: CGFloat) {
+        // Bouncing past the top does not count as scrolling.
+        let clamped = min(top, 0)
+        let offset = min(max(router.headerOffset + clamped - lastTop, -TopBar.height), 0)
+        lastTop = clamped
+        if offset != router.headerOffset { router.headerOffset = offset }
     }
 }

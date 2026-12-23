@@ -79,6 +79,7 @@ struct ProductCard: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(L("المفضلة", "Favorite"))
+                .accessibilityIdentifier("card.favorite")
                 .padding(4)
             }
             .overlay(alignment: .topTrailing) { ProductBadge(product: product).padding(8) }

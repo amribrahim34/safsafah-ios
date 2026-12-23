@@ -42,7 +42,7 @@ final class ScreenTourTests: UITestCase {
         shot("03-filters")
 
         open("home")
-        tap(button(word("المفضلة", "Favorite")))
+        tap(app.buttons["card.favorite"].firstMatch)
         tap(text(word("سيروم تجريبي", "Test Serum")))
         see(button(word("أضيفي للسلة", "Add to Cart")))
         shot("04-product")
@@ -54,8 +54,8 @@ final class ScreenTourTests: UITestCase {
         shot("06-share")
 
         open("home")
-        tap(button(word("المفضلة", "Favorite")))
-        tap(button(word("المفضلة", "Favorites")))
+        tap(app.buttons["card.favorite"].firstMatch)
+        tap(app.buttons["header.favorites"])
         shot("07-favorites")
     }
 
