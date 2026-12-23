@@ -2,7 +2,7 @@
 Paths are under K (see CLAUDE.md); `test/` is `K/../../../../test/java/com/example/`.
 Left out of v1: Google sign-in and gift wheel.
 
-- [ ] 1. Core models + API (skip gift wheel, Google, collaborator)
+- [x] 1. Core models + API (skip gift wheel, Google, collaborator)
   - core/network/{ApiClient,ApiEnvelopes,ApiErrors,AuthInterceptor}.kt
   - feature/product/data/remote/{ProductApi,ProductDto,CatalogDto,WishlistApi}.kt
   - feature/product/domain/model/{Product,Catalog,HomeSection,ProductQuery}.kt

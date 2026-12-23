@@ -55,6 +55,8 @@ public final class APIClient {
         if !query.isEmpty {
             var parts = URLComponents(url: url, resolvingAgainstBaseURL: false)!
             parts.queryItems = query
+            // A literal "+" would reach Laravel as a space.
+            parts.percentEncodedQuery = parts.percentEncodedQuery?.replacingOccurrences(of: "+", with: "%2B")
             url = parts.url!
         }
         var request = URLRequest(url: url)
@@ -98,6 +100,18 @@ public final class APIClient {
 
     public func get<T: Decodable>(_ path: String, query: [URLQueryItem] = []) async throws -> T {
         try await send(request(path, query: query))
+    }
+
+    public func post<T: Decodable, B: Encodable>(_ path: String, body: B) async throws -> T {
+        try await send(request(path, method: "POST", body: try JSONEncoder().encode(body)))
+    }
+
+    public func post<T: Decodable>(_ path: String) async throws -> T {
+        try await send(request(path, method: "POST"))
+    }
+
+    public func delete<T: Decodable>(_ path: String) async throws -> T {
+        try await send(request(path, method: "DELETE"))
     }
 
     /// First field error, else `message`.
