@@ -30,7 +30,11 @@ final class AppModel {
         let session = SessionManager()
         let cartStore = CartStore()
         let favoriteStore = FavoriteStore()
+        #if DEBUG
+        let api = session.client(session: UITestMode.isOn ? FakeServer.session() : nil)
+        #else
         let api = session.client()
+        #endif
         let products = ProductRepository(api: api, favorites: favoriteStore, session: session)
         let routines = RoutineRepository(api: api)
         let checkout = CheckoutStore(flow: CheckoutFlow(

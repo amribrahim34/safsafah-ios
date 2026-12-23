@@ -79,6 +79,7 @@ struct BottomBar: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .accessibilityIdentifier("tab.\(screen.rawValue)")
         .accessibilityAddTraits(selected ? .isSelected : [])
     }
 }

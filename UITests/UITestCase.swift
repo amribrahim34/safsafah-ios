@@ -1,0 +1,49 @@
+import XCTest
+
+/// Starts the app empty, on the fake server, and offers the few gestures the tests need.
+class UITestCase: XCTestCase {
+    let app = XCUIApplication()
+
+    override func setUp() {
+        continueAfterFailure = false
+    }
+
+    func launch(screen: String = "home", language: String = "en") {
+        app.launchArguments = ["-uitest", "YES", "-screen", screen, "-lang", language]
+        app.launch()
+    }
+
+    /// What went wrong, as a picture and the screen's element tree, for CI to collect.
+    override func tearDown() {
+        guard let folder = ProcessInfo.processInfo.environment["FAILURES_DIR"],
+              (testRun?.failureCount ?? 0) > 0 else { return }
+        let file = name.components(separatedBy: " ").last?.trimmingCharacters(in: CharacterSet(charactersIn: "]")) ?? "test"
+        let base = URL(fileURLWithPath: folder).appendingPathComponent("failed-\(file)")
+        try? app.screenshot().pngRepresentation.write(to: base.appendingPathExtension("png"))
+        try? app.debugDescription.write(to: base.appendingPathExtension("txt"), atomically: true, encoding: .utf8)
+    }
+
+    func text(_ label: String) -> XCUIElement { app.staticTexts[label].firstMatch }
+    func button(_ label: String) -> XCUIElement { app.buttons[label].firstMatch }
+
+    func see(_ element: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
+        XCTAssertTrue(element.waitForExistence(timeout: 10), "missing \(element)", file: file, line: line)
+    }
+
+    /// Waits for the element, scrolls until it can be touched, then taps it.
+    func tap(_ element: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
+        see(element, file: file, line: line)
+        for _ in 0..<5 where !element.isHittable { app.swipeUp() }
+        element.tap()
+    }
+
+    func tab(_ screen: String) { tap(app.buttons["tab.\(screen)"]) }
+
+    /// A field found by its label, single line or growing.
+    func type(_ value: String, into label: String, file: StaticString = #filePath, line: UInt = #line) {
+        let single = app.textFields[label].firstMatch
+        let field = single.waitForExistence(timeout: 2) ? single : app.textViews[label].firstMatch
+        tap(field, file: file, line: line)
+        field.typeText(value)
+    }
+}

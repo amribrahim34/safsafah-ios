@@ -58,6 +58,7 @@ struct AuthSheet: View {
 
                 PrimaryButton(title: isLogin ? L("تسجيل الدخول", "Sign in") : L("إنشاء حساب", "Create account"),
                               cornerRadius: 14, fontSize: 16, isLoading: isSubmitting, action: submit)
+                .accessibilityIdentifier("auth.submit")
                 .padding(.top, 18)
 
                 Button(L("ليس الآن", "Not now")) { dismiss() }

@@ -7,6 +7,9 @@ struct SafsafahApp: App {
     @State private var app: AppModel
 
     init() {
+        #if DEBUG
+        UITestMode.startClean()
+        #endif
         let language = LanguageState()
         AppLanguage.current = { language.lang }
         _language = State(initialValue: language)

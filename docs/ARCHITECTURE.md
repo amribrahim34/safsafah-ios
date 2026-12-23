@@ -37,3 +37,9 @@ Views take only what they use from the environment (`AppRouter`, `CartModel`, `F
 - No colors, buttons or text fields defined inside a screen: use or extend `DesignSystem/`.
 - Texts are `L("عربي", "English")`, copied exactly from the Android app.
 - Check with `scripts/check.sh`; the iOS build and screenshots run on GitHub.
+
+## UI tests
+
+`UITests/` taps through the main flows on a simulator in CI. The app is launched with `-uitest YES`, which
+empties its storage and answers every API call from `Core/.../Testing/FakeServer.swift`, so nothing reaches
+production. A new API call in a tested flow needs an answer there. Failure screenshots land in `out/`.

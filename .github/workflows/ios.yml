@@ -6,7 +6,7 @@ on:
 jobs:
   build:
     runs-on: macos-26
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - name: Generate
@@ -38,6 +38,19 @@ jobs:
             xcrun simctl io "$udid" screenshot "out/$screen-$lang.png" || fail "screenshot $screen $lang failed"
             sips --resampleHeight 1000 "out/$screen-$lang.png" > /dev/null
           done < ci/screens.txt
+      - name: UI tests
+        run: |
+          udid=$(xcrun simctl list devices booted -j | python3 -c 'import json,sys; print(next(d["udid"] for l in json.load(sys.stdin)["devices"].values() for d in l))')
+          status=0
+          # The tests run in the simulator, which can write failure screenshots straight into out/.
+          TEST_RUNNER_FAILURES_DIR="$PWD/out" xcodebuild -project Safsafah.xcodeproj -scheme Safsafah \
+            -destination "id=$udid" -derivedDataPath build test > test.log 2>&1 || status=$?
+          grep -E "error:|Executed [0-9]+ tests" test.log | sort -u > tests.txt || true
+          cp tests.txt out/tests.txt
+          if [ $status != 0 ]; then
+            grep "error:" tests.txt >> out/errors.txt || echo "error: tests failed: $(tail -n 3 test.log)" >> out/errors.txt
+          fi
+          exit $status
       - uses: actions/upload-artifact@v4
         if: always()
         with:
