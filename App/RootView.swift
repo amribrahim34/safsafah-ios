@@ -8,7 +8,8 @@ struct RootView: View {
         // Checkout has its own back row and no bars.
         let showChrome = app.screen != .checkout && app.productId == nil
         VStack(spacing: 0) {
-            if showChrome {
+            // A routine's page has its own back row, but keeps the bottom bar.
+            if showChrome && app.routineSlug == nil {
                 TopBar(app: app)
                     .padding(.top, app.headerOffset)
                     .clipped()
@@ -16,6 +17,8 @@ struct RootView: View {
             Group {
                 if let id = app.productId {
                     ProductScreen(id: id).id(id)
+                } else if let slug = app.routineSlug {
+                    RoutineDetailScreen(slug: slug).id(slug)
                 } else {
                     content
                 }
@@ -39,7 +42,8 @@ struct RootView: View {
         case .checkout: CheckoutScreen()
         case .favorites: FavoritesScreen()
         case .quiz: QuizScreen()
-        case .collaborate, .routines: EmptyView()
+        case .routines: RoutinesScreen()
+        case .collaborate: EmptyView()
         }
     }
 

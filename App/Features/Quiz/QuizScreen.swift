@@ -299,6 +299,7 @@ struct QuizScreen: View {
                 .font(.cairo(20, .bold)).foregroundStyle(Color.ink)
                 .padding(.top, 20).padding(.bottom, 10)
             matches
+            routineMatches
 
             Button(L("أعد الاختبار", "Retake the quiz")) { model.retake() }
                 .font(.cairo(14, .bold))
@@ -351,6 +352,25 @@ struct QuizScreen: View {
                     .padding(.top, 14)
                 }
             }
+        }
+    }
+
+    @ViewBuilder private var routineMatches: some View {
+        if !state.routines.isEmpty {
+            VStack(alignment: .leading, spacing: 0) {
+                Text(L("روتينات تناسبك", "Routines for you")).font(.cairo(20, .bold)).foregroundStyle(Color.ink)
+                Text(L("خطوات كاملة صباحًا ومساءً لنفس مشاكل بشرتك.", "Full morning and evening steps for your skin concerns."))
+                    .font(.cairo(14)).foregroundStyle(Color.textSecondary)
+                VStack(spacing: 12) {
+                    ForEach(state.routines) { routine in
+                        RoutineCard(routine: routine) { app.openRoutine(routine) }
+                    }
+                }
+                .padding(.top, 10)
+                Button(L("كل الروتينات", "All routines")) { app.navigate(.routines) }
+                    .font(.cairo(14, .bold)).padding(.vertical, 8)
+            }
+            .padding(.top, 24)
         }
     }
 

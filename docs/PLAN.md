@@ -43,7 +43,7 @@ Left out of v1: Google sign-in and gift wheel.
 - [x] 9. Skin quiz
   - feature/quiz/{QuizScreen,QuizViewModel,QuizDraftStore}.kt
   - feature/beautyprofile/data/local/{BeautyProfileDao,BeautyProfileEntity}.kt
-- [ ] 10. Routines
+- [x] 10. Routines
   - feature/routine/presentation/{RoutineScreens,RoutineViewModel}.kt
   - feature/routine/data/RoutineRepository.kt
 - [ ] 11. Chat, share, collaborator

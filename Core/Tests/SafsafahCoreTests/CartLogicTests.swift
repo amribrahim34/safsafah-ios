@@ -24,3 +24,12 @@ final class CartLogicTests: XCTestCase {
         XCTAssertEqual(CheckoutTotals(cartSubtotal: 2500, promo: nil, points: points, usePoints: false).total, 2500)
     }
 }
+
+final class RoutineMessageTests: XCTestCase {
+    func testAddedMessage() {
+        let message = routineAddedMessage(added: 2, alreadyThere: 1, soldOut: 0)
+        XCTAssertTrue(message.contains("2") && message.contains("1"), message)
+        // Nothing new: the counts are left out.
+        XCTAssertFalse(routineAddedMessage(added: 0, alreadyThere: 3, soldOut: 1).contains("3"))
+    }
+}

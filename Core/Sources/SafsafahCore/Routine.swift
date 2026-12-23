@@ -119,3 +119,15 @@ public func purchasableProducts(_ steps: [RoutineStep]) -> (inStock: [Product], 
     let products = uniqueProductSteps(steps).map(\.product)
     return (products.filter(\.inStock), products.filter { !$0.inStock })
 }
+
+/// "Routine added", with what was already there or left out.
+public func routineAddedMessage(added: Int, alreadyThere: Int, soldOut: Int) -> String {
+    var extra: [String] = []
+    if alreadyThere > 0 { extra.append(L("\(alreadyThere) كانت في السلة", "\(alreadyThere) already in your cart")) }
+    if soldOut > 0 { extra.append(L("\(soldOut) غير متوفرة", "\(soldOut) out of stock")) }
+    let head = added > 0
+        ? L("تمت إضافة \(added) منتجات من الروتين إلى السلة",
+            "\(added) routine \(added == 1 ? "product" : "products") added to your cart")
+        : L("منتجات الروتين في سلتك بالفعل", "The routine's products are already in your cart")
+    return extra.isEmpty || added == 0 ? head : "\(head) (\(extra.joined(separator: L("، ", ", "))))"
+}

@@ -23,6 +23,9 @@ final class AppModel {
     /// The open product page; it covers every screen.
     var productId: String?
     var cartOpen = false
+    /// The open routine page; a product page covers it, and back returns here.
+    var routineSlug: String?
+    let routineModel: RoutineModel
     /// Set to open the sign-in sheet.
     var authReason: AuthReason?
     let checkout: CheckoutModel
@@ -57,6 +60,7 @@ final class AppModel {
         user = session.state.user
         let routines = RoutineRepository(api: api)
         self.routines = routines
+        routineModel = RoutineModel(repository: routines)
         quiz = QuizStore(model: QuizModel(
             api: api, routines: routines, drafts: QuizDraftStore(), session: session,
             filterOptions: { try await products.filterOptions() },
@@ -103,6 +107,7 @@ final class AppModel {
 
     func navigate(_ screen: Screen) {
         productId = nil
+        routineSlug = nil
         cartOpen = false
         headerOffset = 0
         self.screen = screen
@@ -125,6 +130,27 @@ final class AppModel {
     }
 
     func setQty(_ product: Product, _ qty: Int) { cart.setQty(productId: product.id, qty) }
+
+    func openRoutine(_ routine: RoutineSummary) {
+        let slug = routine.slug(AppLanguage.current() == .ar)
+        guard !slug.isEmpty else { return }
+        productId = nil
+        routineSlug = slug
+    }
+
+    /// Adds one of each product that is not in the cart yet.
+    func addRoutine(_ products: [Product], soldOut: Int) {
+        let fresh = products.filter { qty($0.id) == 0 }
+        for product in fresh {
+            cart.add(CartItem(
+                productId: product.id, productNameAr: product.nameAr, productNameEn: product.nameEn,
+                price: product.price, qty: 1, imageUrl: product.imageUrl,
+                brandAr: product.brandAr, brandEn: product.brandEn
+            ))
+        }
+        toast.show(routineAddedMessage(added: fresh.count, alreadyThere: products.count - fresh.count, soldOut: soldOut),
+                   seconds: 2.8)
+    }
 
     func toggleFavorite(_ product: Product) {
         Task { @MainActor in await products.toggleFavorite(product) }
