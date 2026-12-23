@@ -3,17 +3,19 @@ import SwiftUI
 
 struct AccountScreen: View {
     @Environment(AppModel.self) private var app
+    @Environment(AppRouter.self) private var router
+    @Environment(FavoritesModel.self) private var favorites
     @Environment(\.openURL) private var openURL
 
     var body: some View {
         ChromeScrollView {
             VStack(alignment: .leading, spacing: 0) {
                 header
-                row(L("المفضلة", "Favorites"), Image(systemName: "heart")) { app.navigate(.favorites) }
-                row(L("اختبار البشرة", "Skin quiz"), Image(systemName: "face.smiling")) { app.navigate(.quiz) }
-                row(L("روتينات العناية", "Care routines"), Image(systemName: "calendar")) { app.navigate(.routines) }
+                row(L("المفضلة", "Favorites"), Image(systemName: "heart")) { router.navigate(.favorites) }
+                row(L("اختبار البشرة", "Skin quiz"), Image(systemName: "face.smiling")) { router.navigate(.quiz) }
+                row(L("روتينات العناية", "Care routines"), Image(systemName: "calendar")) { router.navigate(.routines) }
                 row(L("انضم لبرنامج التعاون", "Join as a collaborator"), Image(systemName: "star.fill")) {
-                    app.navigate(.collaborate)
+                    router.navigate(.collaborate)
                 }
                 groupLabel(L("مساعدة ومعلومات", "Help & info"))
                 page(L("سياسة الشحن", "Shipping policy"), Image("ic_truck"), Site.shipping)
@@ -55,7 +57,7 @@ struct AccountScreen: View {
                 if !user.email.isEmpty && !user.email.hasSuffix("@guest.safsafah.com") {
                     Text(user.email).font(.cairo(16)).foregroundStyle(Color.textSecondary)
                 }
-                if let points = app.checkout.points {
+                if let points = app.checkout.state.points {
                     Text(L("نقاطك: \(points.balance) (قيمتها \(formatPrice(points.balanceValue)))",
                            "Your points: \(points.balance) (worth \(formatPrice(points.balanceValue)))"))
                         .font(.cairo(16, .bold)).foregroundStyle(Color.brandPrimary).padding(.top, 12)
@@ -69,7 +71,7 @@ struct AccountScreen: View {
                 Text(L("أهلاً بك في صفصافة", "Welcome to Safsafah")).font(.cairo(20, .bold)).foregroundStyle(Color.ink)
                 Text(L("سجّل الدخول لمتابعة طلباتك ومفضلتك.", "Sign in to keep your orders and favorites."))
                     .font(.cairo(16)).foregroundStyle(Color.textSecondary)
-                Button { app.authReason = .general } label: {
+                Button { router.authReason = .general } label: {
                     Text(L("تسجيل الدخول", "Sign in")).font(.cairo(14, .bold)).foregroundStyle(.white)
                         .padding(.horizontal, 24).frame(height: 40)
                         .background(Color.brandPrimary, in: Capsule())

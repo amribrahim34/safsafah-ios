@@ -32,6 +32,8 @@ private enum StepGroup: CaseIterable {
 struct RoutineDetailScreen: View {
     let slug: String
     @Environment(AppModel.self) private var app
+    @Environment(AppRouter.self) private var router
+    @Environment(CartModel.self) private var cart
     @State private var chosen: StepGroup?
     @State private var openFaqs: Set<Int> = []
 
@@ -50,7 +52,7 @@ struct RoutineDetailScreen: View {
                     .frame(maxHeight: .infinity)
             case .notFound:
                 MessageWithAction(message: L("هذا الروتين غير متاح حاليًا.", "This routine isn't available right now."),
-                                  action: L("كل الروتينات", "All routines")) { app.routineSlug = nil }
+                                  action: L("كل الروتينات", "All routines")) { router.routineSlug = nil }
                     .frame(maxHeight: .infinity)
             case .ready(let routine):
                 content(routine)
@@ -62,14 +64,14 @@ struct RoutineDetailScreen: View {
 
     private var backRow: some View {
         HStack(spacing: 0) {
-            Button { app.routineSlug = nil } label: {
+            Button { router.routineSlug = nil } label: {
                 Image(systemName: "arrow.backward").font(.system(size: 20)).frame(width: 48, height: 48)
             }
             .accessibilityLabel(L("رجوع", "Back"))
             Text(L("الروتينات", "Routines")).font(.cairo(14, .bold)).frame(maxWidth: .infinity, alignment: .leading)
             if case .ready(let routine) = model.detail {
                 Button {
-                    app.shareTarget = ShareTarget(title: routine.summary.name(isArabic), url: Site.routineURL(slug))
+                    router.shareTarget = ShareTarget(title: routine.summary.name(isArabic), url: Site.routineURL(slug))
                 } label: {
                     Image(systemName: "square.and.arrow.up").font(.system(size: 20)).frame(width: 48, height: 48)
                 }
@@ -256,16 +258,16 @@ struct RoutineDetailScreen: View {
             }
         }
         .contentShape(Rectangle())
-        .onTapGesture { app.productId = product.id }
+        .onTapGesture { router.productId = product.id }
     }
 
     @ViewBuilder private func cartControl(_ product: Product) -> some View {
         if !product.inStock {
             Text(L("غير متوفر", "Out of stock")).font(.cairo(12, .medium)).foregroundStyle(Color.textSecondary)
         } else {
-            CartStepperControl(qty: app.qty(product.id), onChangeQty: { app.setQty(product, $0) },
+            CartStepperControl(qty: cart.qty(product.id), onChangeQty: { cart.setQty(product.id, $0) },
                                color: .brandPrimary, height: 36) {
-                Button { app.addToCart(product) } label: {
+                Button { cart.add(product) } label: {
                     Image(systemName: "cart.badge.plus").font(.system(size: 16)).foregroundStyle(.white)
                         .frame(width: 36, height: 36)
                         .background(Color.brandPrimary, in: RoundedRectangle(cornerRadius: 8))
@@ -320,7 +322,7 @@ struct RoutineDetailScreen: View {
 
     private func addBar(_ routine: RoutineDetail) -> some View {
         let (buyable, soldOut) = purchasableProducts(routine.steps)
-        let allInCart = !buyable.isEmpty && buyable.allSatisfy { app.qty($0.id) > 0 }
+        let allInCart = !buyable.isEmpty && buyable.allSatisfy { cart.qty($0.id) > 0 }
         return VStack(alignment: .leading, spacing: 6) {
             if !soldOut.isEmpty {
                 Text(L("\(soldOut.count) منتج غير متوفر وسيُترك خارج السلة.",
@@ -333,7 +335,7 @@ struct RoutineDetailScreen: View {
                     Text(formatPrice(routine.total)).font(.cairo(16, .extraBold)).foregroundStyle(Color.ink)
                 }
                 Button {
-                    if allInCart { app.cartOpen = true } else { app.addRoutine(buyable, soldOut: soldOut.count) }
+                    if allInCart { router.cartOpen = true } else { cart.addRoutine(buyable, soldOut: soldOut.count) }
                 } label: {
                     HStack(spacing: 8) {
                         Image(systemName: allInCart ? "checkmark" : "cart.fill")

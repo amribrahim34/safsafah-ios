@@ -4,22 +4,24 @@ import UIKit
 
 struct CollaboratorScreen: View {
     @Environment(AppModel.self) private var app
+    @Environment(AppRouter.self) private var router
     @Environment(\.openURL) private var openURL
     @State private var openQuestions: Set<Int> = []
 
-    private var model: CollaboratorModel { app.collaborator }
+    private var model: CollaboratorStore { app.collaborator }
+    private var draft: CollaboratorState { app.collaborator.state }
 
     var body: some View {
         // Read so the page redraws after signing in or out.
         let isLoggedIn = app.user != nil
-        let collaboration = isLoggedIn ? model.collaboration : nil
+        let collaboration = isLoggedIn ? draft.collaboration : nil
         let canApply = collaboration?.canApply == true
         let member = collaboration != nil && !canApply
 
         return ScrollViewReader { scroll in
             ChromeScrollView {
                 VStack(alignment: .leading, spacing: 0) {
-                    hero(onApply: !isLoggedIn ? { app.authReason = .collaborate }
+                    hero(onApply: !isLoggedIn ? { router.authReason = .collaborate }
                          : canApply ? { withAnimation { scroll.scrollTo("form", anchor: .top) } } : nil)
                     if member, let collaboration { membership(collaboration) }
                     if !member {
@@ -31,10 +33,10 @@ struct CollaboratorScreen: View {
                             Text(L("ملفك كمتعاون مرتبط بحسابك على صفصافة. سجّل الدخول للتقديم.",
                                    "Your collaborator profile is attached to your Safsafah account. Sign in to apply."))
                                 .font(.cairo(16)).foregroundStyle(Color.textSecondary)
-                            primary(L("سجّل الدخول وقدّم طلبك", "Sign in to apply")) { app.authReason = .collaborate }
-                        } else if model.isLoading && model.collaboration == nil {
+                            primary(L("سجّل الدخول وقدّم طلبك", "Sign in to apply")) { router.authReason = .collaborate }
+                        } else if draft.isLoading && draft.collaboration == nil {
                             ProgressView().frame(maxWidth: .infinity)
-                        } else if let error = model.loadError {
+                        } else if let error = draft.loadError {
                             Text(error).font(.cairo(14)).foregroundStyle(Color.errorRed)
                             primary(L("إعادة المحاولة", "Try again")) { Task { await model.load() } }
                         } else if canApply {
@@ -200,7 +202,7 @@ struct CollaboratorScreen: View {
     private var form: some View {
         VStack(alignment: .leading, spacing: 8) {
             sectionTitle(L("قدّم طلب الانضمام", "Apply to join"))
-            if model.collaboration?.profile?.status == "REJECTED" {
+            if draft.collaboration?.profile?.status == "REJECTED" {
                 Text(L("لم نتمكن من قبول طلبك السابق. يمكنك التقديم مرة أخرى بروابط محدّثة.",
                        "We could not approve your last application. You are welcome to apply again with updated links."))
                     .font(.cairo(14)).foregroundStyle(Color.discountRed)
@@ -214,18 +216,18 @@ struct CollaboratorScreen: View {
             field(.code, L("الكود الذي تفضّله (اختياري)", "Code you would like (optional)"))
             field(.method, L("طريقة استلام الأرباح (اختياري)", "Payout method (optional)"))
             field(.details, L("الرقم أو الحساب (اختياري)", "Number or account (optional)"))
-            if let error = model.formError {
+            if let error = draft.formError {
                 Text(error).font(.cairo(14)).foregroundStyle(Color.errorRed)
             }
-            primary(model.isSubmitting ? L("جارٍ الإرسال…", "Sending…") : L("أرسل الطلب", "Send application"),
-                    enabled: !model.isSubmitting) { model.submit() }
+            primary(draft.isSubmitting ? L("جارٍ الإرسال…", "Sending…") : L("أرسل الطلب", "Send application"),
+                    enabled: !draft.isSubmitting) { model.submit() }
         }
     }
 
     private func field(_ field: ApplicationField, _ label: String, _ keyboard: UIKeyboardType = .default) -> some View {
-        let error = model.errors[field]
+        let error = draft.errors[field]
         return VStack(alignment: .leading, spacing: 4) {
-            TextField(label, text: Binding(get: { model.values[field] ?? "" }, set: { model.set(field, $0) }))
+            TextField(label, text: Binding(get: { draft.values[field] ?? "" }, set: { model.set(field, $0) }))
                 .font(.cairo(16))
                 .keyboardType(keyboard)
                 .textInputAutocapitalization(.never)
@@ -251,7 +253,7 @@ struct CollaboratorScreen: View {
             body = L("لا تُحتسب عمولة على الطلبات الجديدة أثناء التوقف. تواصل معنا لمعرفة المزيد.",
                      "New orders do not earn commission while it is paused. Contact us to know more.")
         default:
-            title = model.justApplied ? L("استلمنا طلبك", "We received your application")
+            title = draft.justApplied ? L("استلمنا طلبك", "We received your application")
                 : L("طلبك قيد المراجعة", "Your application is under review")
             body = L("عند الموافقة سيظهر هنا الكود الخاص بك ونسبة عمولتك.",
                      "Once you are approved, your code and commission appear here.")

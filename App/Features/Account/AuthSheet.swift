@@ -46,6 +46,7 @@ enum AuthReason: String, Identifiable {
 struct AuthSheet: View {
     let reason: AuthReason
     @Environment(AppModel.self) private var app
+    @Environment(ToastState.self) private var toast
     @Environment(\.dismiss) private var dismiss
     @State private var isLogin = true
     @State private var name = ""
@@ -170,7 +171,7 @@ struct AuthSheet: View {
                 } else {
                     try await app.auth.register(name: name, email: email, phone: phone, password: password)
                 }
-                app.toast.show(reason == .saveQuiz
+                toast.show(reason == .saveQuiz
                     ? L("تم تسجيل الدخول، وجارٍ حفظ ملف بشرتك", "Signed in, saving your skin profile")
                     : L("تم تسجيل الدخول", "Signed in"))
                 // The shopper is right where they were.

@@ -3,6 +3,7 @@ import SwiftUI
 
 struct RoutinesScreen: View {
     @Environment(AppModel.self) private var app
+    @Environment(AppRouter.self) private var router
 
     private var model: RoutineModel { app.routineModel }
 
@@ -40,7 +41,7 @@ struct RoutinesScreen: View {
                         .padding(32)
                 } else {
                     ForEach(model.routines) { routine in
-                        RoutineCard(routine: routine) { app.openRoutine(routine) }
+                        RoutineCard(routine: routine) { router.openRoutine(routine) }
                             .padding(.horizontal, 16).padding(.vertical, 6)
                     }
                 }

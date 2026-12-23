@@ -3,6 +3,8 @@ import SwiftUI
 
 struct CheckoutScreen: View {
     @Environment(AppModel.self) private var app
+    @Environment(AppRouter.self) private var router
+    @Environment(CartModel.self) private var cart
     @State private var name = ""
     @State private var address = ""
     @State private var phone = ""
@@ -12,12 +14,13 @@ struct CheckoutScreen: View {
     @State private var addressError = false
     @State private var phoneError = false
 
-    private var model: CheckoutModel { app.checkout }
+    private var model: CheckoutStore { app.checkout }
+    private var checkout: CheckoutState { app.checkout.state }
     private var isArabic: Bool { AppLanguage.current() == .ar }
 
     private var totals: CheckoutTotals {
-        CheckoutTotals(cartSubtotal: app.cartItems.reduce(0) { $0 + $1.totalCost() }, promo: model.promo,
-                       points: app.session.isLoggedIn ? model.points : nil, usePoints: model.usePoints)
+        CheckoutTotals(cartSubtotal: cart.items.reduce(0) { $0 + $1.totalCost() }, promo: checkout.promo,
+                       points: app.session.isLoggedIn ? checkout.points : nil, usePoints: checkout.usePoints)
     }
 
     var body: some View {
@@ -25,7 +28,7 @@ struct CheckoutScreen: View {
             HStack(spacing: 0) {
                 Button {
                     model.reset()
-                    app.navigate(.home)
+                    router.navigate(.home)
                 } label: {
                     Image(systemName: "arrow.backward").font(.system(size: 20)).foregroundStyle(Color.textPrimary)
                         .frame(width: 48, height: 48)
@@ -38,7 +41,7 @@ struct CheckoutScreen: View {
             .padding(.horizontal, 4)
             .frame(height: 64)
 
-            if let order = model.placedOrder {
+            if let order = checkout.placedOrder {
                 success(order)
             } else {
                 ScrollView {
@@ -73,7 +76,7 @@ struct CheckoutScreen: View {
             line(L("المجموع الفرعي", "Subtotal"), formatPrice(totals.subtotal)).padding(.top, 12)
             line(L("رسوم التوصيل", "Delivery Fee"), totals.freeShipping ? L("مجاني", "Free") : formatPrice(totals.shipping),
                  totals.freeShipping ? .brandPrimary : .textPrimary).padding(.top, 8)
-            if let promo = model.promo {
+            if let promo = checkout.promo {
                 line(L("خصم \(promo.code)", "Discount \(promo.code)"), "\u{200E}-" + formatPrice(promo.discount), .brandPrimary)
                     .padding(.top, 8)
             }
@@ -101,14 +104,14 @@ struct CheckoutScreen: View {
                     .autocorrectionDisabled()
                     .submitLabel(.done)
                     .onSubmit { model.applyPromo(code) }
-                    .disabled(model.isApplyingPromo)
+                    .disabled(checkout.isApplyingPromo)
                     .font(.cairo(16))
                     .padding(.horizontal, 16).frame(height: 56)
                     .overlay(RoundedRectangle(cornerRadius: 4)
-                        .stroke(model.promoError != nil ? Color.errorRed : .gray, lineWidth: 1))
+                        .stroke(checkout.promoError != nil ? Color.errorRed : .gray, lineWidth: 1))
                 Button { model.applyPromo(code) } label: {
                     Group {
-                        if model.isApplyingPromo {
+                        if checkout.isApplyingPromo {
                             ProgressView().tint(.white)
                         } else {
                             Text(L("تطبيق", "Apply")).font(.cairo(14, .bold))
@@ -118,17 +121,17 @@ struct CheckoutScreen: View {
                     .padding(.horizontal, 24).frame(height: 56)
                     .background(Color.brandAccent, in: RoundedRectangle(cornerRadius: 8))
                 }
-                .disabled(code.trimmingCharacters(in: .whitespaces).isEmpty || model.isApplyingPromo)
+                .disabled(code.trimmingCharacters(in: .whitespaces).isEmpty || checkout.isApplyingPromo)
                 .opacity(code.trimmingCharacters(in: .whitespaces).isEmpty ? 0.4 : 1)
             }
             .padding(.top, 10)
-            if let promo = model.promo {
+            if let promo = checkout.promo {
                 Button(L("إزالة الكود \(promo.code)", "Remove code \(promo.code)")) {
                     code = ""
                     model.removePromo()
                 }
                 .font(.cairo(14, .bold)).foregroundStyle(Color.errorRed)
-                .disabled(model.isApplyingPromo || model.isPlacingOrder)
+                .disabled(checkout.isApplyingPromo || checkout.isPlacingOrder)
                 .padding(.top, 10)
             }
             promoNote.padding(.top, 10)
@@ -136,14 +139,14 @@ struct CheckoutScreen: View {
     }
 
     @ViewBuilder private var promoNote: some View {
-        if let error = model.promoError {
+        if let error = checkout.promoError {
             status(error, 0xB3261E, 0xFDECEA)
-        } else if let promo = model.promo {
+        } else if let promo = checkout.promo {
             status(L("تم تطبيق الكود \(promo.code) · وفّرتِ \(Int(promo.discount)) ج.م",
                      "Code \(promo.code) applied · You save EGP \(Int(promo.discount))"), 0x1B6B47, 0xE7F6EE)
         } else if !app.session.isLoggedIn {
             VStack(alignment: .leading, spacing: 4) {
-                if model.promoNeedsLogin {
+                if checkout.promoNeedsLogin {
                     status(L("أكواد الخصم للحسابات المسجلة. سجّلي الدخول وهنطبّق الكود \(code) تلقائياً.",
                              "Promo codes need an account. Sign in and we'll apply \(code.isEmpty ? "your code" : code) automatically."),
                            0x7A5200, 0xFFF4DE)
@@ -151,7 +154,7 @@ struct CheckoutScreen: View {
                     Text(L("سجّلي الدخول لاستخدام كود الخصم ونقاطك.", "Sign in to use a promo code or your points."))
                         .font(.cairo(12)).foregroundStyle(Color.textSecondary)
                 }
-                Button(L("تسجيل الدخول", "Sign in")) { app.authReason = .promo }
+                Button(L("تسجيل الدخول", "Sign in")) { router.authReason = .promo }
                     .font(.cairo(14, .bold)).foregroundStyle(Color.brandPrimary)
             }
         }
@@ -168,16 +171,16 @@ struct CheckoutScreen: View {
     }
 
     @ViewBuilder private var pointsCard: some View {
-        if app.session.isLoggedIn, let points = model.points, points.balance > 0, points.pointValue > 0 {
+        if app.session.isLoggedIn, let points = checkout.points, points.balance > 0, points.pointValue > 0 {
             let redeemable = totals.redeemablePoints
             Card {
                 Text(L("نقاطك: \(points.balance)", "Your points: \(points.balance)"))
                     .font(.cairo(16, .bold)).foregroundStyle(Color.brandPrimary)
                     .padding(.bottom, 8)
                 if redeemable > 0 {
-                    Button { model.usePoints.toggle() } label: {
+                    Button { model.toggleUsePoints() } label: {
                         HStack(spacing: 12) {
-                            Image(systemName: model.usePoints ? "checkmark.square.fill" : "square")
+                            Image(systemName: checkout.usePoints ? "checkmark.square.fill" : "square")
                                 .font(.system(size: 20)).foregroundStyle(Color.brandPrimary)
                             Text(L("استخدمي \(redeemable) نقطة واخصمي \(formatPrice(points.discountFor(redeemable)))",
                                    "Use \(redeemable) points for \(formatPrice(points.discountFor(redeemable))) off"))
@@ -240,7 +243,7 @@ struct CheckoutScreen: View {
 
     private var submitBar: some View {
         VStack(spacing: 8) {
-            if let error = model.error {
+            if let error = checkout.error {
                 Text(error).font(.cairo(12)).foregroundStyle(Color.errorRed).multilineTextAlignment(.center)
                     .frame(maxWidth: .infinity)
             }
@@ -249,12 +252,10 @@ struct CheckoutScreen: View {
                 addressError = address.isEmpty
                 phoneError = !isEgyptMobile(phone)
                 guard !nameError, !addressError, !phoneError else { return }
-                func trimmed(_ text: String) -> String { text.trimmingCharacters(in: .whitespacesAndNewlines) }
-                model.placeOrder(name: trimmed(name), address: trimmed(address), phone: trimmed(phone),
-                                 notes: trimmed(notes).isEmpty ? nil : trimmed(notes))
+                model.placeOrder(name: name, address: address, phone: phone, notes: notes)
             } label: {
                 Group {
-                    if model.isPlacingOrder {
+                    if checkout.isPlacingOrder {
                         ProgressView().tint(.white)
                     } else {
                         Text(L("تأكيد الطلب", "Place Order")).font(.cairo(16, .bold))
@@ -264,7 +265,7 @@ struct CheckoutScreen: View {
                 .frame(maxWidth: .infinity).frame(height: 52)
                 .background(Color.brandPrimary, in: RoundedRectangle(cornerRadius: 8))
             }
-            .disabled(model.isPlacingOrder || model.isApplyingPromo)
+            .disabled(checkout.isPlacingOrder || checkout.isApplyingPromo)
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 12)
@@ -284,7 +285,7 @@ struct CheckoutScreen: View {
                 .font(.cairo(16, .bold)).foregroundStyle(Color.textPrimary).padding(.top, 12)
             Button {
                 model.reset()
-                app.navigate(.home)
+                router.navigate(.home)
             } label: {
                 Text(L("العودة للرئيسية", "Back to Home")).font(.cairo(14, .bold)).foregroundStyle(.white)
                     .frame(width: 200, height: 40)

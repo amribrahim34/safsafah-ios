@@ -3,7 +3,9 @@ import SwiftUI
 
 /// Every card state at once, for CI screenshots (`-screen cards`). No screen links here.
 struct CardGallery: View {
-    @Environment(AppModel.self) private var app
+    @Environment(CartModel.self) private var cart
+    @Environment(FavoritesModel.self) private var favorites
+    @Environment(ToastState.self) private var toast
 
     private var samples: [Product] {
         let image = "https://api.safsafah.com/storage/categories/skin-care1.png"
@@ -19,21 +21,21 @@ struct CardGallery: View {
     var body: some View {
         ChromeScrollView {
             VStack(spacing: 12) {
-                ProductPairs(products: samples, favoriteIds: app.favoriteIds, actions: actions(guest: true))
+                ProductPairs(products: samples, favoriteIds: favorites.ids, actions: actions(guest: true))
                 ProductPairs(products: samples, favoriteIds: ["sample-1"], actions: actions(guest: false))
                 CartStepperControl(qty: 2, onChangeQty: { _ in }, height: 44) { EmptyView() }
             }
             .padding(.vertical, 12)
         }
         .onAppear {
-            app.toast.show(L("تمت إضافة غسول للوجه إلى السلة", "Face Cleanser added to cart"), seconds: 60)
+            toast.show(L("تمت إضافة غسول للوجه إلى السلة", "Face Cleanser added to cart"), seconds: 60)
         }
     }
 
     private func actions(guest: Bool) -> CardActions {
         CardActions(
-            onOpen: { _ in }, onToggleFavorite: app.toggleFavorite, onAddToCart: app.addToCart,
-            onOrderNow: guest ? app.addToCart : nil, qty: app.qty, onChangeQty: app.setQty
+            onOpen: { _ in }, onToggleFavorite: favorites.toggle, onAddToCart: cart.add,
+            onOrderNow: guest ? cart.add : nil, qty: cart.qty, onChangeQty: { cart.setQty($0.id, $1) }
         )
     }
 }

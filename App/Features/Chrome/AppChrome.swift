@@ -4,11 +4,13 @@ import SwiftUI
 /// Logo, a search field that opens the catalog's search, and the favorites.
 struct TopBar: View {
     static let height: CGFloat = 64
-    let app: AppModel
+    @Environment(AppModel.self) private var app
+    @Environment(AppRouter.self) private var router
+    @Environment(FavoritesModel.self) private var favorites
 
     var body: some View {
         HStack(spacing: 0) {
-            Button { app.navigate(.home) } label: {
+            Button { router.navigate(.home) } label: {
                 Image("logo_brand").resizable().scaledToFit().frame(width: 88)
                     .clipShape(RoundedRectangle(cornerRadius: 8))
             }
@@ -17,7 +19,7 @@ struct TopBar: View {
 
             Button {
                 app.catalog.focusSearch = true
-                app.navigate(.products)
+                router.navigate(.products)
             } label: {
                 HStack(spacing: 8) {
                     Image(systemName: "magnifyingglass").font(.system(size: 16, weight: .semibold))
@@ -32,10 +34,10 @@ struct TopBar: View {
                 .overlay(Capsule().stroke(Color.dividerLine, lineWidth: 1))
             }
 
-            Button { app.navigate(.favorites) } label: {
+            Button { router.navigate(.favorites) } label: {
                 Image(systemName: "heart").font(.system(size: 20))
                     .foregroundStyle(Color.ink)
-                    .badged(app.favoriteIds.count, color: .heartColor)
+                    .badged(favorites.ids.count, color: .heartColor)
                     .frame(width: 48, height: 48)
             }
             .accessibilityLabel(L("المفضلة", "Favorites"))
@@ -47,13 +49,14 @@ struct TopBar: View {
 }
 
 struct BottomBar: View {
-    let app: AppModel
+    @Environment(AppRouter.self) private var router
+    @Environment(CartModel.self) private var cart
 
     var body: some View {
         HStack(spacing: 8) {
             tab(.home, L("الرئيسية", "Home"), Image(systemName: "house.fill"))
             tab(.products, L("المنتجات", "Catalog"), Image("ic_grid"))
-            tab(.cart, L("السلة", "Cart"), Image(systemName: "cart.fill"), badge: app.cartCount)
+            tab(.cart, L("السلة", "Cart"), Image(systemName: "cart.fill"), badge: cart.count)
             tab(.account, L("حسابي", "Account"), Image(systemName: "person.fill"))
         }
         .padding(.top, 10)
@@ -62,8 +65,8 @@ struct BottomBar: View {
     }
 
     private func tab(_ screen: Screen, _ label: String, _ icon: Image, badge: Int = 0) -> some View {
-        let selected = app.screen == screen
-        return Button { app.navigate(screen) } label: {
+        let selected = router.screen == screen
+        return Button { router.navigate(screen) } label: {
             VStack(spacing: 4) {
                 icon.resizable().scaledToFit().frame(width: 22, height: 22)
                     .badged(badge, color: .brandPrimary)
@@ -104,7 +107,7 @@ private struct ScrollTopKey: PreferenceKey {
 
 /// A vertical page under the header: the header slides away going down and returns on the way up.
 struct ChromeScrollView<Content: View>: View {
-    @Environment(AppModel.self) private var app
+    @Environment(AppRouter.self) private var router
     private let content: Content
     @State private var lastTop: CGFloat = 0
 
@@ -120,9 +123,9 @@ struct ChromeScrollView<Content: View>: View {
         .onPreferenceChange(ScrollTopKey.self) { top in
             // Bouncing past the top does not count as scrolling.
             let clamped = min(top, 0)
-            let offset = min(max(app.headerOffset + clamped - lastTop, -TopBar.height), 0)
+            let offset = min(max(router.headerOffset + clamped - lastTop, -TopBar.height), 0)
             lastTop = clamped
-            if offset != app.headerOffset { app.headerOffset = offset }
+            if offset != router.headerOffset { router.headerOffset = offset }
         }
     }
 }

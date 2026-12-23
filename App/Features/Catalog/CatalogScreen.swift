@@ -3,6 +3,8 @@ import SwiftUI
 
 struct CatalogScreen: View {
     @Environment(AppModel.self) private var app
+    @Environment(AppRouter.self) private var router
+    @Environment(FavoritesModel.self) private var favorites
     @State private var showFilters = false
     @FocusState private var searching: Bool
 
@@ -72,7 +74,7 @@ struct CatalogScreen: View {
                         .padding(.horizontal, 24).frame(height: 44)
                         .background(Color.brandPrimary, in: RoundedRectangle(cornerRadius: 12))
                 }
-                Button { app.navigate(.quiz) } label: {
+                Button { router.navigate(.quiz) } label: {
                     Text(L("اختبار البشرة", "Skin quiz"))
                         .font(.cairo(14, .medium)).foregroundStyle(Color.brandPrimary)
                         .padding(.horizontal, 24).frame(height: 44)
@@ -141,7 +143,7 @@ struct CatalogScreen: View {
             LazyVGrid(columns: [GridItem(.flexible(), spacing: 12, alignment: .top), GridItem(.flexible(), alignment: .top)],
                       spacing: 12) {
                 ForEach(model.products) { product in
-                    ProductCard(product: product, isFavorite: app.favoriteIds.contains(product.id), actions: actions)
+                    ProductCard(product: product, isFavorite: favorites.ids.contains(product.id), actions: actions)
                         .onAppear { if product.id == model.products.last?.id { model.loadMore() } }
                 }
             }

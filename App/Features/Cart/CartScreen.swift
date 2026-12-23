@@ -5,7 +5,7 @@ import SwiftUI
 struct CartScreen: View {
     let onClose: () -> Void
     let onCheckout: () -> Void
-    @Environment(AppModel.self) private var app
+    @Environment(CartModel.self) private var cart
 
     private var isArabic: Bool { AppLanguage.current() == .ar }
 
@@ -24,7 +24,7 @@ struct CartScreen: View {
             .padding(.vertical, 8)
             Color.primaryLight.frame(height: 1)
 
-            if app.cartItems.isEmpty {
+            if cart.items.isEmpty {
                 VStack(spacing: 16) {
                     Image(systemName: "cart.fill").font(.system(size: 70))
                         .foregroundStyle(Color.brandPrimary.opacity(0.3))
@@ -41,7 +41,7 @@ struct CartScreen: View {
     }
 
     private var filled: some View {
-        let subtotal = app.cartItems.reduce(0) { $0 + $1.totalCost() }
+        let subtotal = cart.items.reduce(0) { $0 + $1.totalCost() }
         let free = subtotal > 2000
         let fee = deliveryFee(for: subtotal)
         return VStack(spacing: 0) {
@@ -63,7 +63,7 @@ struct CartScreen: View {
 
             ScrollView {
                 LazyVStack(spacing: 8) {
-                    ForEach(app.cartItems, id: \.productId) { row($0) }
+                    ForEach(cart.items, id: \.productId) { row($0) }
                 }
                 .padding(.horizontal, 16)
                 .padding(.vertical, 8)
@@ -112,15 +112,15 @@ struct CartScreen: View {
             .padding(.leading, 12)
             .padding(.trailing, 8)
             VStack(alignment: .trailing, spacing: 12) {
-                Button { app.cart.remove(productId: item.productId) } label: {
+                Button { cart.remove(item.productId) } label: {
                     Image(systemName: "trash.fill").font(.system(size: 16)).foregroundStyle(Color.errorRed)
                         .frame(width: 24, height: 24)
                 }
                 .accessibilityLabel(L("حذف", "Remove"))
                 HStack(spacing: 4) {
-                    quantity("minus", L("إنقاص", "Decrease")) { app.cart.setQty(productId: item.productId, item.qty - 1) }
+                    quantity("minus", L("إنقاص", "Decrease")) { cart.setQty(item.productId, item.qty - 1) }
                     Text(verbatim: "\(item.qty)").font(.cairo(14, .bold)).padding(.horizontal, 4)
-                    quantity("plus", L("زيادة", "Increase")) { app.cart.setQty(productId: item.productId, item.qty + 1) }
+                    quantity("plus", L("زيادة", "Increase")) { cart.setQty(item.productId, item.qty + 1) }
                 }
             }
         }
@@ -141,20 +141,20 @@ struct CartScreen: View {
 
 /// Slides in from the start edge over a dimmed screen.
 struct CartDrawer: View {
-    @Environment(AppModel.self) private var app
+    @Environment(AppRouter.self) private var router
 
     var body: some View {
         ZStack(alignment: .leading) {
-            if app.cartOpen {
+            if router.cartOpen {
                 Color.black.opacity(0.32).ignoresSafeArea()
-                    .onTapGesture { app.cartOpen = false }
+                    .onTapGesture { router.cartOpen = false }
                     .transition(.opacity)
-                CartScreen(onClose: { app.cartOpen = false }, onCheckout: { app.navigate(.checkout) })
+                CartScreen(onClose: { router.cartOpen = false }, onCheckout: { router.navigate(.checkout) })
                     .frame(maxWidth: 320)
                     .background(Color.screenBackground.ignoresSafeArea())
                     .transition(.move(edge: .leading))
             }
         }
-        .animation(.easeOut(duration: 0.25), value: app.cartOpen)
+        .animation(.easeOut(duration: 0.25), value: router.cartOpen)
     }
 }

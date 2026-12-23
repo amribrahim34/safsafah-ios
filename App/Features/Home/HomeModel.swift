@@ -59,7 +59,3 @@ final class HomeModel {
         }
     }
 }
-
-func userMessage(_ error: Error) -> String {
-    ((error as? APIError) ?? .invalidResponse).userMessage
-}

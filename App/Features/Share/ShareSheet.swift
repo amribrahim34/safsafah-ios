@@ -10,7 +10,7 @@ struct ShareTarget: Identifiable {
 
 struct ShareSheet: View {
     let target: ShareTarget
-    @Environment(AppModel.self) private var app
+    @Environment(ToastState.self) private var toast
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
     @State private var showSystemShare = false
@@ -37,7 +37,7 @@ struct ShareSheet: View {
                 option(L("إكس", "X"), 0x000000, Image("ic_brand_x")) { open(.x) }
                 option(L("نسخ الرابط", "Copy link"), nil, Image(systemName: "link")) {
                     UIPasteboard.general.string = target.url
-                    app.toast.show(L("تم نسخ الرابط", "Link copied"))
+                    toast.show(L("تم نسخ الرابط", "Link copied"))
                     dismiss()
                 }
                 option(L("المزيد", "More"), 0x6B6B6B, Image(systemName: "ellipsis")) { showSystemShare = true }

@@ -19,6 +19,8 @@ private let layout: [Block] = [
 /// The website's home page for a phone: every product section is a swipeable row.
 struct HomeScreen: View {
     @Environment(AppModel.self) private var app
+    @Environment(AppRouter.self) private var router
+    @Environment(FavoritesModel.self) private var favorites
 
     private var home: HomeModel { app.home }
     private var isArabic: Bool { AppLanguage.current() == .ar }
@@ -55,7 +57,7 @@ struct HomeScreen: View {
             row(L("وصل حديثًا", "New arrivals"), home.newArrivals, CatalogFilters())
         case .quizBanner:
             banner("banner_quiz", L("اعرفي المنتجات المناسبة لبشرتك، ابدئي الاختبار",
-                                    "Find the right products for your skin, take the quiz")) { app.navigate(.quiz) }
+                                    "Find the right products for your skin, take the quiz")) { router.navigate(.quiz) }
         case .categories:
             if !home.categories.isEmpty {
                 VStack(spacing: 0) {
@@ -77,7 +79,7 @@ struct HomeScreen: View {
             }
         case .routineBanner:
             banner("banner_routine", L("روتينك الكامل في 3 خطوات، شوفي الروتينات",
-                                       "Your complete routine in 3 steps")) { app.navigate(.routines) }
+                                       "Your complete routine in 3 steps")) { router.navigate(.routines) }
         case .bestSellers:
             // A section the backend adds later still shows up, just before the bestsellers.
             ForEach(home.sections.filter { !layout.contains(.section($0.key)) }, id: \.key) { section in
@@ -125,7 +127,7 @@ struct HomeScreen: View {
                 ScrollView(.horizontal, showsIndicators: false) {
                     LazyHStack(alignment: .top, spacing: 12) {
                         ForEach(products) { product in
-                            ProductCard(product: product, isFavorite: app.favoriteIds.contains(product.id),
+                            ProductCard(product: product, isFavorite: favorites.ids.contains(product.id),
                                         actions: actions)
                                 .frame(width: 168)
                         }

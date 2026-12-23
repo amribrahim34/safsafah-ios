@@ -5,6 +5,9 @@ import SwiftUI
 struct ProductScreen: View {
     let id: String
     @Environment(AppModel.self) private var app
+    @Environment(AppRouter.self) private var router
+    @Environment(CartModel.self) private var cart
+    @Environment(FavoritesModel.self) private var favorites
     @State private var details: Product?
     @State private var error: String?
 
@@ -43,7 +46,7 @@ struct ProductScreen: View {
     }
 
     private var back: some View {
-        Button { app.productId = nil } label: { barIcon("arrow.backward") }
+        Button { router.productId = nil } label: { barIcon("arrow.backward") }
             .accessibilityLabel(L("رجوع", "Back"))
     }
 
@@ -53,7 +56,7 @@ struct ProductScreen: View {
 
     private func content(_ product: Product) -> some View {
         let isArabic = AppLanguage.current() == .ar
-        let favorite = app.favoriteIds.contains(product.id)
+        let favorite = favorites.ids.contains(product.id)
         return VStack(spacing: 0) {
             HStack(spacing: 0) {
                 back
@@ -61,13 +64,13 @@ struct ProductScreen: View {
                     .padding(.horizontal, 8)
                 Spacer(minLength: 0)
                 Button {
-                    app.shareTarget = ShareTarget(title: product.name(isArabic),
+                    router.shareTarget = ShareTarget(title: product.name(isArabic),
                                                   url: Site.productURL(product.slug(isArabic)))
                 } label: {
                     barIcon("square.and.arrow.up")
                 }
                 .accessibilityLabel(L("مشاركة", "Share"))
-                Button { app.toggleFavorite(product) } label: {
+                Button { favorites.toggle(product) } label: {
                     barIcon(favorite ? "heart.fill" : "heart", favorite ? .heartColor : .textPrimary)
                 }
                 .accessibilityLabel(L("المفضلة", "Favorite"))
@@ -170,19 +173,19 @@ struct ProductScreen: View {
     }
 
     private func cartBar(_ product: Product) -> some View {
-        let qty = app.qty(product.id)
+        let qty = cart.qty(product.id)
         return HStack(spacing: 12) {
             if qty > 0 {
                 // In the cart: quantity stepper + "View cart", kept in sync with the cart.
-                CartStepperControl(qty: qty, onChangeQty: { app.setQty(product, $0) }, color: .brandPrimary, height: 50) {
+                CartStepperControl(qty: qty, onChangeQty: { cart.setQty(product.id, $0) }, color: .brandPrimary, height: 50) {
                     EmptyView()
                 }
-                Button { app.cartOpen = true } label: {
+                Button { router.cartOpen = true } label: {
                     barButton("checkmark.circle.fill", L("في السلة · عرض السلة", "In cart · View cart"),
                               Color(red: 0x1A / 255, green: 0x80 / 255, blue: 0x77 / 255))
                 }
             } else {
-                Button { app.addToCart(product) } label: {
+                Button { cart.add(product) } label: {
                     barButton("cart.fill",
                               product.inStock ? L("أضيفي للسلة", "Add to Cart") : L("غير متوفر حالياً", "Out of stock"),
                               product.inStock ? .brandPrimary : Color.textPrimary.opacity(0.12))

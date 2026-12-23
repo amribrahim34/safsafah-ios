@@ -5,6 +5,8 @@ private let ingredientsShown = 16
 
 struct QuizScreen: View {
     @Environment(AppModel.self) private var app
+    @Environment(AppRouter.self) private var router
+    @Environment(FavoritesModel.self) private var favorites
     @State private var avoiding = false
     @State private var query = ""
 
@@ -344,7 +346,7 @@ struct QuizScreen: View {
                             .font(.cairo(12)).foregroundStyle(Color.textSecondary).padding(.bottom, 10)
                     }
                     // Full width: cancel the page's side padding.
-                    ProductPairs(products: products, favoriteIds: app.favoriteIds, actions: app.cardActions)
+                    ProductPairs(products: products, favoriteIds: favorites.ids, actions: app.cardActions)
                         .padding(.horizontal, -16)
                     primaryButton(L("اعرض كل النتائج (\(total))", "See all matches (\(total))"), shape: 24) {
                         app.openCatalog(filters)
@@ -363,11 +365,11 @@ struct QuizScreen: View {
                     .font(.cairo(14)).foregroundStyle(Color.textSecondary)
                 VStack(spacing: 12) {
                     ForEach(state.routines) { routine in
-                        RoutineCard(routine: routine) { app.openRoutine(routine) }
+                        RoutineCard(routine: routine) { router.openRoutine(routine) }
                     }
                 }
                 .padding(.top, 10)
-                Button(L("كل الروتينات", "All routines")) { app.navigate(.routines) }
+                Button(L("كل الروتينات", "All routines")) { router.navigate(.routines) }
                     .font(.cairo(14, .bold)).padding(.vertical, 8)
             }
             .padding(.top, 24)
@@ -382,7 +384,7 @@ struct QuizScreen: View {
                        "Your answers are saved on this phone. Sign in or create an account to keep them in your profile and get better matches."))
                     .font(.cairo(14)).foregroundStyle(Color.textSecondary)
                 primaryButton(L("سجّل الدخول أو أنشئ حسابًا", "Sign in or create an account"), shape: 12) {
-                    app.authReason = .saveQuiz
+                    router.authReason = .saveQuiz
                 }
                 .padding(.top, 6)
             }
