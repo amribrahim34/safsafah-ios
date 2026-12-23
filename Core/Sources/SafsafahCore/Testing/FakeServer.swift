@@ -63,12 +63,14 @@ public final class FakeServer: URLProtocol {
 
     private static func data(_ json: String) -> String { #"{"data":\#(json)}"# }
 
-    private static let cleanser = product(1, "غسول تجريبي", "Test Cleanser", price: 300)
-    private static let serum = product(2, "سيروم تجريبي", "Test Serum", price: 200)
+    private static let cleanser = product(1, "غسول تجريبي", "Test Cleanser", price: 300,
+                                          image: "https://api.safsafah.com/storage/products/salicylic-acid-2-solution-30ml3.jpg")
+    private static let serum = product(2, "سيروم تجريبي", "Test Serum", price: 200,
+                                       image: "https://api.safsafah.com/storage/products/dr-althea-345-relief-cream-50ml7.jpg")
 
-    private static func product(_ id: Int, _ nameAr: String, _ nameEn: String, price: Int) -> String {
+    private static func product(_ id: Int, _ nameAr: String, _ nameEn: String, price: Int, image: String) -> String {
         """
-        {"id":\(id),"nameAr":"\(nameAr)","nameEn":"\(nameEn)","price":\(price),"inStock":true,
+        {"id":\(id),"nameAr":"\(nameAr)","nameEn":"\(nameEn)","price":\(price),"inStock":true,"image":"\(image)",
          "slugAr":"p\(id)","slugEn":"p\(id)","descriptionAr":"وصف","descriptionEn":"Description"}
         """
     }

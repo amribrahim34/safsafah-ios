@@ -15,12 +15,20 @@ class UITestCase: XCTestCase {
 
     /// What went wrong, as a picture and the screen's element tree, for CI to collect.
     override func tearDown() {
-        guard let folder = ProcessInfo.processInfo.environment["FAILURES_DIR"],
+        guard let folder = ProcessInfo.processInfo.environment["SHOTS_DIR"],
               (testRun?.failureCount ?? 0) > 0 else { return }
         let file = name.components(separatedBy: " ").last?.trimmingCharacters(in: CharacterSet(charactersIn: "]")) ?? "test"
         let base = URL(fileURLWithPath: folder).appendingPathComponent("failed-\(file)")
         try? app.screenshot().pngRepresentation.write(to: base.appendingPathExtension("png"))
         try? app.debugDescription.write(to: base.appendingPathExtension("txt"), atomically: true, encoding: .utf8)
+    }
+
+    /// Saves what is on screen for CI to collect, after giving pictures and animations a moment.
+    func capture(_ name: String) {
+        guard let folder = ProcessInfo.processInfo.environment["SHOTS_DIR"] else { return }
+        Thread.sleep(forTimeInterval: 2)
+        let file = URL(fileURLWithPath: folder).appendingPathComponent("tour-\(name).png")
+        try? app.screenshot().pngRepresentation.write(to: file)
     }
 
     func text(_ label: String) -> XCUIElement { app.staticTexts[label].firstMatch }
@@ -35,6 +43,12 @@ class UITestCase: XCTestCase {
         see(element, file: file, line: line)
         for _ in 0..<5 where !element.isHittable { app.swipeUp() }
         element.tap()
+    }
+
+    /// The system may offer to remember what was just typed, over the app.
+    func declineToSavePassword() {
+        let notNow = app.buttons["Not Now"]
+        if notNow.waitForExistence(timeout: 3) { notNow.tap() }
     }
 
     func tab(_ screen: String) { tap(app.buttons["tab.\(screen)"]) }

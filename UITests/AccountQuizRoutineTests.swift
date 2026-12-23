@@ -8,6 +8,7 @@ final class AccountQuizRoutineTests: UITestCase {
         tap(app.secureTextFields["Password"])
         app.secureTextFields["Password"].typeText("secret")
         tap(app.buttons["auth.submit"])
+        declineToSavePassword()
         see(text("Test Shopper"))
         tap(button("Log out"))
         tab("account")
