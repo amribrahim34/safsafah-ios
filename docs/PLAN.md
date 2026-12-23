@@ -26,7 +26,7 @@ Left out of v1: Google sign-in and gift wheel.
 - [x] 4. Home
   - ui/home/HomeScreen.kt, ui/components/TrustSignals.kt
   - feature/product/data/repository/ProductRepositoryImpl.kt
-- [ ] 5. Catalog, search, filters, favorites
+- [x] 5. Catalog, search, filters, favorites
   - feature/product/presentation/{CatalogScreen,FilterSheet,ProductViewModel,ProductScreens}.kt
   - feature/product/domain/repository/ProductRepository.kt
   - feature/product/domain/usecase/GetProductsUseCase.kt

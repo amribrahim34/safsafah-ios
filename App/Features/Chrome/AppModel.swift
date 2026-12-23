@@ -21,9 +21,9 @@ final class AppModel {
 
     var screen: Screen
     private(set) var cartItems: [CartItem]
+    private(set) var favoriteProducts: [Product]
     private(set) var favoriteIds: Set<String>
-    /// What the catalog shows when it opens.
-    var catalogFilters = CatalogFilters()
+    let catalog: CatalogModel
     /// How far the header has slid up, from 0 down to minus its height.
     var headerOffset: CGFloat = 0
 
@@ -37,20 +37,29 @@ final class AppModel {
         let products = ProductRepository(api: api, favorites: favorites, session: session)
         self.products = products
         home = HomeModel(repository: products)
+        let catalog = CatalogModel(repository: products, session: session)
+        self.catalog = catalog
         self.cart = cart
         self.favorites = favorites
         // `-screen <name>` picks the first screen (used by CI screenshots).
         screen = UserDefaults.standard.string(forKey: "screen").flatMap(Screen.init) ?? .home
         cartItems = cart.items
+        favoriteProducts = favorites.items.map { $0.toProduct() }
         favoriteIds = Set(favorites.items.map(\.productId))
         cart.onChange = { [weak self] in self?.cartItems = $0 }
-        favorites.onChange = { [weak self] in self?.favoriteIds = Set($0.map(\.productId)) }
+        favorites.onChange = { [weak self] items in
+            self?.favoriteProducts = items.map { $0.toProduct() }
+            self?.favoriteIds = Set(items.map(\.productId))
+        }
         // Signing in brings the account's wishlist; signing out empties the phone's.
-        session.observe { [products, favorites] state in
-            if state.isLoggedIn {
-                Task { @MainActor in await products.syncWishlist() }
-            } else {
-                favorites.clear()
+        session.observe { [products, favorites, catalog] state in
+            Task { @MainActor in
+                if state.isLoggedIn {
+                    await products.syncWishlist()
+                } else {
+                    favorites.clear()
+                }
+                catalog.sessionChanged()
             }
         }
         Task { @MainActor in await products.syncWishlist() }
@@ -86,7 +95,7 @@ final class AppModel {
     }
 
     func openCatalog(_ filters: CatalogFilters = CatalogFilters()) {
-        catalogFilters = filters
+        catalog.showOnly(filters)
         navigate(.products)
     }
 

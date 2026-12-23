@@ -15,7 +15,10 @@ struct TopBar: View {
             .accessibilityLabel("SAFSAFAH")
             .padding(.horizontal, 12)
 
-            Button { app.navigate(.products) } label: {
+            Button {
+                app.catalog.focusSearch = true
+                app.navigate(.products)
+            } label: {
                 HStack(spacing: 8) {
                     Image(systemName: "magnifyingglass").font(.system(size: 16, weight: .semibold))
                         .foregroundStyle(Color.brandPrimary)

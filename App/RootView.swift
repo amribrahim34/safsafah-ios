@@ -29,10 +29,9 @@ struct RootView: View {
                 LanguageSwitch().padding(.horizontal, 16)
             }
         case .home: HomeScreen()
-        case .products: title(L("المنتجات", "Catalog"))
+        case .products: CatalogScreen()
         case .cart: title(L("السلة", "Cart"))
-        // Filled in by their own phases.
-        case .favorites: title(L("المفضلة", "Favorites"))
+        case .favorites: FavoritesScreen()
         case .quiz, .collaborate, .routines, .checkout: EmptyView()
         }
     }
