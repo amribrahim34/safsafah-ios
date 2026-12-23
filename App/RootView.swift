@@ -25,17 +25,14 @@ struct RootView: View {
         }
         .background(Color.screenBackground)
         .overlay { CartDrawer() }
+        .sheet(item: Binding(get: { app.authReason }, set: { app.authReason = $0 })) { AuthSheet(reason: $0) }
         .overlay(alignment: .top) { TopToastHost(state: app.toast) }
     }
 
     @ViewBuilder private var content: some View {
         switch app.screen {
         case .cards: CardGallery()
-        case .account:
-            VStack(spacing: 16) {
-                title(L("حسابي", "Account"))
-                LanguageSwitch().padding(.horizontal, 16)
-            }
+        case .account: AccountScreen()
         case .home: HomeScreen()
         case .products: CatalogScreen()
         case .cart: CartScreen(onClose: { app.navigate(.products) }, onCheckout: { app.navigate(.checkout) })

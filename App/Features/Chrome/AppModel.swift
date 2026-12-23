@@ -8,12 +8,6 @@ enum Screen: String {
     case cards
 }
 
-/// Why the sign-in sheet was opened.
-enum AuthReason: String, Identifiable {
-    case general, promo, saveQuiz, collaborate
-    var id: String { rawValue }
-}
-
 /// What the whole app shares: where the shopper is, the cart, favorites, session and toast.
 @Observable
 final class AppModel {
@@ -32,6 +26,9 @@ final class AppModel {
     /// Set to open the sign-in sheet.
     var authReason: AuthReason?
     let checkout: CheckoutModel
+    let auth: AuthRepository
+    /// The signed-in shopper, mirrored from the session so views redraw.
+    private(set) var user: AuthUser?
     private(set) var cartItems: [CartItem]
     private(set) var favoriteProducts: [Product]
     private(set) var favoriteIds: Set<String>
@@ -53,6 +50,8 @@ final class AppModel {
         self.catalog = catalog
         let checkout = CheckoutModel(orders: OrderRepository(api: api, session: session), cart: cart, session: session)
         self.checkout = checkout
+        auth = AuthRepository(api: api, session: session)
+        user = session.state.user
         self.cart = cart
         self.favorites = favorites
         // `-screen <name>` picks the first screen (used by CI screenshots).
@@ -69,8 +68,9 @@ final class AppModel {
             self?.favoriteIds = Set(items.map(\.productId))
         }
         // Signing in brings the account's wishlist; signing out empties the phone's.
-        session.observe { [products, favorites, catalog, checkout] state in
+        session.observe { [weak self, products, favorites, catalog, checkout] state in
             Task { @MainActor in
+                self?.user = state.user
                 if state.isLoggedIn {
                     await products.syncWishlist()
                 } else {
@@ -118,6 +118,11 @@ final class AppModel {
 
     func toggleFavorite(_ product: Product) {
         Task { @MainActor in await products.toggleFavorite(product) }
+    }
+
+    func signOut() {
+        auth.logout()
+        navigate(.home)
     }
 
     func openCatalog(_ filters: CatalogFilters = CatalogFilters()) {

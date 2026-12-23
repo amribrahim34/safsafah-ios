@@ -7,3 +7,4 @@
 - Phase 5: `CatalogModel` (app.catalog) + `FilterSheet`; `FlowLayout` in Components.
 - Phase 6: `app.productId` opens `ProductScreen`. Share uses system ShareLink until phase 11.
 - Phase 7: `CheckoutModel` (app.checkout). Set `app.authReason` to ask for sign-in; phase 8 presents the sheet from it.
+- Phase 8: sign-in and account done; delete account NOT done (needs a Laravel endpoint), so the phase stays unticked.
