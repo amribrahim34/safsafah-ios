@@ -5,3 +5,16 @@ account ar
 home en
 cards ar
 cards en
+products en
+favorites ar
+favorites en
+cart en
+checkout ar
+checkout en
+account en
+quiz ar
+quiz en
+routines ar
+routines en
+collaborate ar
+collaborate en
