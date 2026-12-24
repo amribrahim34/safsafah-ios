@@ -10,9 +10,9 @@ private struct Trust: Identifiable {
 private func trustItems() -> [Trust] {
     [
         Trust(icon: "ic_check_circle",
-              title: L("من الوكيل المعتمد في مصر فقط", "Official Egyptian distributors only"),
-              description: L("نشتري كل ماركة من الوكيل الذي يعلنه موقعها الرسمي لمصر.",
-                             "We buy each brand from the distributor it lists for Egypt.")),
+              title: L("من تجار موثوقين", "From trusted merchants"),
+              description: L("تجار جرّبناهم كثيرًا ونعرف أن منتجاتهم أصلية.",
+                             "Merchants we have bought from many times and know sell original products.")),
         Trust(icon: "ic_cash",
               title: L("الدفع عند الاستلام", "Cash on delivery"),
               description: L("ادفعي نقدًا للمندوب عند وصول طلبكِ.", "Pay the courier in cash when your order arrives.")),
