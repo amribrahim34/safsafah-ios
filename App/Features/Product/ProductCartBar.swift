@@ -6,6 +6,7 @@ struct ProductCartBar: View {
     let product: Product
     @Environment(AppRouter.self) private var router
     @Environment(CartModel.self) private var cart
+    @Environment(AppModel.self) private var app
 
     var body: some View {
         let qty = cart.qty(product.id)
@@ -19,13 +20,13 @@ struct ProductCartBar: View {
                     barButton("checkmark.circle.fill", L("في السلة · عرض السلة", "In cart · View cart"),
                               .cartTeal)
                 }
+            } else if !product.inStock {
+                StockAlertBar(flow: StockAlertFlow(productId: product.id, service: app.stockAlerts, session: app.session))
+                    .id(product.id)
             } else {
                 Button { cart.add(product) } label: {
-                    barButton("cart.fill",
-                              product.inStock ? L("أضيفي للسلة", "Add to Cart") : L("غير متوفر حالياً", "Out of stock"),
-                              product.inStock ? .brandPrimary : Color.textPrimary.opacity(0.12))
+                    barButton("cart.fill", L("أضيفي للسلة", "Add to Cart"), .brandPrimary)
                 }
-                .disabled(!product.inStock)
             }
         }
         .buttonStyle(.plain)

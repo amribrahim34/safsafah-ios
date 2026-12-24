@@ -21,6 +21,8 @@ xcodegen generate             # on a Mac: create Safsafah.xcodeproj
 
 GitHub Actions builds the app, takes screenshots and runs the UI tests on every push to `main`.
 
+Sold-out products offer "Notify me when available" (email; push will come with the Apple developer account).
+
 ## Not done yet
 
 - Account deletion inside the app (phase 8 is still open).

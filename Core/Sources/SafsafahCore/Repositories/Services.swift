@@ -16,10 +16,15 @@ public protocol CollaboratorService {
     func apply(_ values: [ApplicationField: String]) async throws -> Collaboration
 }
 
+public protocol StockAlertService {
+    func requestStockAlert(productId: String, email: String?, mobile: String?) async throws
+}
+
 public protocol SessionStatus: AnyObject {
     var isLoggedIn: Bool { get }
 }
 
+extension APIClient: StockAlertService {}
 extension OrderRepository: OrderService {}
 extension CollaboratorRepository: CollaboratorService {}
 extension SessionManager: SessionStatus {}

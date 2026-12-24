@@ -14,6 +14,7 @@ final class AppModel {
     let session: SessionManager
     let products: ProductRepository
     let auth: AuthRepository
+    let stockAlerts: StockAlertService
     let home: HomeModel
     let catalog: CatalogModel
     let checkout: CheckoutStore
@@ -47,6 +48,7 @@ final class AppModel {
         self.products = products
         self.checkout = checkout
         auth = AuthRepository(api: api, session: session)
+        stockAlerts = api
         cart = CartModel(store: cartStore, toast: toast, analytics: analytics) { checkout.cartChanged() }
         favorites = FavoritesModel(store: favoriteStore, repository: products, analytics: analytics)
         home = HomeModel(repository: products)

@@ -72,6 +72,15 @@ public extension APIClient {
 
     func routine(slug: String) async throws -> DataEnvelope<RoutineDTO> { try await get("routines/\(segment(slug))") }
 
+    // MARK: - Back in stock
+
+    public func requestStockAlert(productId: String, email: String?, mobile: String?) async throws {
+        var body: [String: String] = [:]
+        body["email"] = email
+        body["mobile"] = mobile
+        let _: AcceptedResponse = try await post("products/\(segment(productId))/stock-alert", body: body)
+    }
+
     // MARK: - Wishlist
 
     func wishlist() async throws -> DataEnvelope<[ProductDTO]> { try await get("wishlist") }
@@ -115,3 +124,6 @@ public extension APIClient {
         try await post("beauty-profile", body: body)
     }
 }
+
+/// A reply whose body nobody reads.
+struct AcceptedResponse: Decodable {}

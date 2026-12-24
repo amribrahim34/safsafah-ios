@@ -55,6 +55,7 @@ public final class FakeServer: URLProtocol {
         case ("POST", "auth/login"), ("POST", "auth/register"):
             return #"{"token":"fake-token","user":{"id":1,"name":"Test Shopper","email":"test@example.com"}}"#
         case ("GET", "cart"), ("POST", "cart/items"): return data(#"{"items":[]}"#)
+        case ("POST", "products/1/stock-alert"), ("POST", "products/2/stock-alert"): return data(#"{"subscribed":true}"#)
         case ("GET", "points"): return data(#"{"balance":0}"#)
         case ("POST", "beauty-profile"): return data(#"{"id":1}"#)
         default: return nil
